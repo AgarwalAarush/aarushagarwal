@@ -250,14 +250,14 @@ export default function Home({ projects }) {
                   such as user engagement and high-quality clicks.
                 </p>
                 <p>
-                  <span>Query Rewriting &amp; Inference:</span> Shopify&apos;s
-                  query rewriting system processes{" "}
+                  <span>Query Rewriting &amp; Inference:</span> Pruned and
+                  distilled Qwen3.5 for Shopify&apos;s production query rewriting
+                  workload (
                   <strong className="font-semibold text-[#22211f]">
                     500M queries per day
                   </strong>
-                  . Pruned and distilled Qwen3.5, matching the search
-                  relevance of Shopify&apos;s production model and serving faster
-                  across nearly every tested load and latency percentile on
+                  ), matching the live model&apos;s search relevance and serving
+                  faster across nearly every tested load and latency percentile on
                   production NVIDIA B200 MIG slices. Cut{" "}
                   <strong className="font-semibold text-[#22211f]">
                     p50 latency by 23% against Shopify&apos;s tuned in-house
