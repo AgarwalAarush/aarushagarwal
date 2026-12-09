@@ -1,8 +1,8 @@
 ---
 title: "FastGraph"
 category: "research"
-description: "Exact nearest-neighbor graph construction for geometric deep learning, combining data-adaptive spatial search, specialized CUDA kernels, and PyTorch integration."
-paper: "https://github.com/AgarwalAarush/fastgraph-paper/blob/869f9d41277c75000f51e968ac5abe655a20b9d7/Paper.pdf"
+description: "Exact GPU neighbor graphs for geometric deep learning. Up to 16.2× faster full-model GravNet inference than FAISS FlatL2."
+paper: "https://arxiv.org/abs/2511.10442"
 github: "https://github.com/AgarwalAarush/FastGraphCompute"
 upstream: "https://github.com/jkiesele/FastGraphCompute"
 technologies:
@@ -51,7 +51,17 @@ I developed the **PCA-based search extension**, rewrote and optimized selected *
 
 ### Performance
 
-On the evaluated CMS HGCAL detector-derived workload, the PCA implementation reports a **41.23× speedup over exact FAISS-GPU** and a **19.41× speedup over cuVS brute force**.
+**From faster graphs to a faster model.** FastGraph delivered the lowest median forward-pass latency across all five tested pileup levels on a four-layer GravNet calorimeter-reconstruction model. At pileup 200, the full forward pass ran in **325 ms**, **16.2× faster than FAISS FlatL2** and **9.8× faster than cuVS brute force**.
+
+| kNN backend | Full GravNet forward pass at pileup 200 |
+| --- | ---: |
+| **FastGraph** | **0.325 s** |
+| cuVS brute force | 3.183 s |
+| FAISS FlatL2 | 5.261 s |
+
+Each forward pass rebuilds the neighbor graph on learned coordinates at every layer. Times are medians over eight events on one NVIDIA A100 80 GB PCIe. Against the same FastGraph pipeline with axis-aligned bins, PCA orientation alone cut median forward latency by **15.5–17.8%** across the five pileup levels.
+
+**Scaling to five million points.** In a separate single-segment graph construction benchmark on CMS HGCAL-derived detector features, FastGraph was **41.23× faster than FAISS-GPU** and **19.41× faster than cuVS brute force**.
 
 That comparison uses **5 million points, 8 features, and 40 neighbors per point** in a single graph segment on one **NVIDIA A100 80 GB PCIe GPU**, with FP32 coordinates, CUDA 12.1, and PyTorch 2.5. Each exact method solves the same nearest-neighbor task.
 
@@ -73,6 +83,6 @@ Across the evaluated 2–10-dimensional HGCAL workloads at 5 million points and 
 
 **A more elaborate index has its own cost.** PCA fitting and projection add overhead, especially for small graphs. Increasing the number of binning dimensions can make the search more selective, but also increases grid size and traversal work. The three-dimensional configuration reflects that balance for the evaluated workload.
 
-The benchmark measures a single-GPU graph-construction operation. Its practical value in a larger model depends on how much of that model’s runtime is spent rebuilding neighborhoods, as well as the size and geometry of its graphs.
+The full-model and single-segment results answer different questions. End-to-end speedups depend on how much time the model spends rebuilding graphs, as well as the size and geometry of those graphs.
 
-[Read the PCA manuscript](https://github.com/AgarwalAarush/fastgraph-paper/blob/869f9d41277c75000f51e968ac5abe655a20b9d7/Paper.pdf) · [Explore the implementation](https://github.com/AgarwalAarush/FastGraphCompute)
+[FastGraph on arXiv](https://arxiv.org/abs/2511.10442) · [Explore the implementation](https://github.com/AgarwalAarush/FastGraphCompute)

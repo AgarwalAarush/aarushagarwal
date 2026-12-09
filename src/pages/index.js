@@ -136,13 +136,13 @@ export default function Home({ projects }) {
               <>
                 <div className="flex flex-col items-start gap-1">
                   <a
-                    href="https://github.com/AgarwalAarush/fastgraph-paper/blob/869f9d41277c75000f51e968ac5abe655a20b9d7/Paper.pdf"
+                    href="https://arxiv.org/abs/2511.10442"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 underline decoration-[#d83b2a]/40 focus-visible:outline-offset-4"
                   >
                     <Link2 aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                    FastGraph Paper
+                    FastGraph on arXiv
                   </a>
                   <Link
                     href="/projects/FastGraph"
@@ -153,20 +153,20 @@ export default function Home({ projects }) {
                   </Link>
                 </div>
                 <p>
-                  First-authored the FastGraph paper and developed PCA-subspace
-                  pruning for exact GPU k-nearest-neighbor graph construction.
-                  The evaluated system achieves up to{" "}
+                  First-authored FastGraph and developed PCA-subspace pruning
+                  for exact GPU k-nearest-neighbor graph construction. A complete
+                  four-layer GravNet forward pass ran{" "}
                   <strong className="font-semibold text-[#22211f]">
-                    41× speedups over FAISS-GPU
+                    16.2× faster than FAISS FlatL2 and 9.8× faster than cuVS brute force
                   </strong>
-                  {" "}on a 5-million-point, 8-dimensional HGCAL-derived workload
-                  with 40 neighbors on an A100 80 GB GPU.
+                  {" "}at the highest tested pileup, including graph rebuilds at
+                  every layer.
                 </p>
                 <p>
-                  Built on Jan Kieseler’s initial kernels: rewrote selected
-                  kernels for compile-time specialization, made targeted
-                  optimizations, and developed the PCA enhancement. Rewrote
-                  the manuscript from the ground up after an initial draft by Jan.
+                  Specialized CUDA kernels and integrated them with PyTorch.
+                  On a separate 5-million-point detector benchmark, FastGraph
+                  built the exact graph in <strong className="font-semibold text-[#22211f]">7.5 seconds</strong>,
+                  41× faster than FAISS-GPU.
                 </p>
               </>
             }
