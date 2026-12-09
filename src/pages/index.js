@@ -154,19 +154,22 @@ export default function Home({ projects }) {
                 </div>
                 <p>
                   First-authored FastGraph and developed PCA-subspace pruning
-                  for exact GPU k-nearest-neighbor graph construction. A complete
-                  four-layer GravNet forward pass ran{" "}
+                  for exact GPU k-nearest-neighbor graph construction. FastGraph
+                  delivered the lowest median latency across all five tested
+                  detector pileup levels. At the highest pileup, a full four-layer
+                  GravNet forward pass took 325 ms,{" "}
                   <strong className="font-semibold text-[#22211f]">
                     16.2× faster than FAISS FlatL2 and 9.8× faster than cuVS brute force
                   </strong>
-                  {" "}at the highest tested pileup, including graph rebuilds at
-                  every layer.
+                  , with a fresh graph at every layer.
                 </p>
                 <p>
                   Specialized CUDA kernels and integrated them with PyTorch.
-                  On a separate 5-million-point detector benchmark, FastGraph
-                  built the exact graph in <strong className="font-semibold text-[#22211f]">7.5 seconds</strong>,
-                  41× faster than FAISS-GPU.
+                  At the same pileup, a complete GravNet training step ran{" "}
+                  <strong className="font-semibold text-[#22211f]">
+                    4.6× faster than FAISS FlatL2 and 3.1× faster than cuVS brute force
+                  </strong>
+                  .
                 </p>
               </>
             }

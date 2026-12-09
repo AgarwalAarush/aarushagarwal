@@ -61,6 +61,8 @@ I developed the **PCA-based search extension**, rewrote and optimized selected *
 
 Each forward pass rebuilds the neighbor graph on learned coordinates at every layer. Times are medians over eight events on one NVIDIA A100 80 GB PCIe. Against the same FastGraph pipeline with axis-aligned bins, PCA orientation alone cut median forward latency by **15.5–17.8%** across the five pileup levels.
 
+**The speedup carries through training.** At pileup 200, a complete training step took **1.433 s**, **4.6× faster than FAISS FlatL2** and **3.1× faster than cuVS brute force**, with two timed steps per method. Each step included fresh graph construction, the forward pass, loss, backward pass, and optimizer update.
+
 **Scaling to five million points.** In a separate single-segment graph construction benchmark on CMS HGCAL-derived detector features, FastGraph was **41.23× faster than FAISS-GPU** and **19.41× faster than cuVS brute force**.
 
 That comparison uses **5 million points, 8 features, and 40 neighbors per point** in a single graph segment on one **NVIDIA A100 80 GB PCIe GPU**, with FP32 coordinates, CUDA 12.1, and PyTorch 2.5. Each exact method solves the same nearest-neighbor task.
