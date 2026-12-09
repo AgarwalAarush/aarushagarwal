@@ -71,9 +71,9 @@ Times are rounded medians of seven repetitions; speedups use the unrounded media
 
 Across the evaluated 2–10-dimensional HGCAL workloads at 5 million points and 40 neighbors, the reported **geometric-mean speedup over FAISS-GPU is 10.4×**. This is a graph-construction result, separate from the full-model benchmarks.
 
-![Full GravNet latency at pileup 200. Forward pass: FastGraph 0.325 s, cuVS brute force 3.183 s, FAISS FlatL2 5.261 s. Training step: FastGraph 1.433 s, cuVS brute force 4.442 s, FAISS FlatL2 6.570 s.](/generated/fastgraph/gravnet-end-to-end.svg)
+![Figure 1 from the FastGraph paper. On a log scale, the FastGraph curve sits below all four comparison backends at every tested pileup level from 40 to 200.](/generated/fastgraph/paper-figure-1-gravnet.png)
 
-*End-to-end latency with exact kNN backends on the same four-layer GravNet checkpoint at pileup 200. Both panels use the same zero-based seconds scale. Forward medians use eight events; training medians use two timed steps per method.*
+*Figure 1 from the revised FastGraph manuscript. Median full-model forward latency across five pileup levels, with eight events per point. At pileup 200, FastGraph ran in 325 ms versus 5.26 s for FAISS FlatL2. The open CAGRA marker is a follow-up on a second A100 node.*
 
 ### Engineering Tradeoffs
 
