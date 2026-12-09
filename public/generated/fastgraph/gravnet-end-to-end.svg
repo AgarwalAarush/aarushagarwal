@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="550" viewBox="0 0 560 550" role="img" aria-labelledby="title desc">
+  <title id="title">FastGraph vs. exact GPU baselines in GravNet</title>
+  <desc id="desc">Zero-based latency bars with a shared 0 to 7 seconds scale. Forward: FastGraph 0.325 seconds, cuVS 3.183, FAISS 5.261. Training: FastGraph 1.433 seconds, cuVS 4.442, FAISS 6.570. Both are at pileup 200.</desc>
+  <style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}</style>
+  <rect x="1" y="1" width="558" height="548" rx="18" fill="#f4f1eb" stroke="#ddd5c8" stroke-width="2"/>
+  <text x="22" y="35" fill="#615c53" font-size="15" font-weight="650" letter-spacing="1.8">GRAVNET BENCHMARK · PU200</text>
+  <text x="22" y="69" fill="#22211f" font-size="28" font-weight="760">Faster graphs, faster model</text>
+  <text x="22" y="94" fill="#615c53" font-size="15">4 layers · NVIDIA A100 80 GB PCIe · lower is better</text>
+  <rect x="14" y="113" width="532" height="202" rx="12" fill="#fffcf7" stroke="#ddd5c8"/>
+  <text x="29" y="144" fill="#22211f" font-size="21" font-weight="730">Full forward pass</text>
+  <text x="529" y="144" text-anchor="end" fill="#b12d20" font-size="19" font-weight="750">16.2× vs FAISS</text>
+  <path d="M169.0 161v118" stroke="#ddd5c8" stroke-width="1.5"/>
+  <text class="mono" x="169.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">0</text>
+  <path d="M216.0 161v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="216.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">1</text>
+  <path d="M263.0 161v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="263.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">2</text>
+  <path d="M310.0 161v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="310.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">3</text>
+  <path d="M357.0 161v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="357.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">4</text>
+  <path d="M404.0 161v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="404.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">5</text>
+  <path d="M451.0 161v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="451.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">6</text>
+  <path d="M498.0 161v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="498.0" y="297" text-anchor="middle" fill="#615c53" font-size="13">7 s</text>
+  <text x="29" y="184" fill="#22211f" font-size="16" font-weight="730">FastGraph</text>
+  <rect class="latency-bar" x="169" y="170" width="15.275" height="18" fill="#d83b2a"/>
+  <text class="mono" x="192.275" y="184" fill="#22211f" font-size="15" font-weight="740">0.325 s</text>
+  <text x="29" y="223" fill="#22211f" font-size="16" font-weight="540">cuVS brute force</text>
+  <rect class="latency-bar" x="169" y="209" width="149.601" height="18" fill="#9b9387"/>
+  <text class="mono" x="326.601" y="223" fill="#22211f" font-size="15" font-weight="560">3.183 s</text>
+  <text x="29" y="262" fill="#22211f" font-size="16" font-weight="540">FAISS FlatL2</text>
+  <rect class="latency-bar" x="169" y="248" width="247.267" height="18" fill="#9b9387"/>
+  <text class="mono" x="424.267" y="262" fill="#22211f" font-size="15" font-weight="560">5.261 s</text>
+  <rect x="14" y="325" width="532" height="202" rx="12" fill="#fffcf7" stroke="#ddd5c8"/>
+  <text x="29" y="356" fill="#22211f" font-size="21" font-weight="730">Full training step</text>
+  <text x="529" y="356" text-anchor="end" fill="#b12d20" font-size="19" font-weight="750">4.6× vs FAISS</text>
+  <path d="M169.0 373v118" stroke="#ddd5c8" stroke-width="1.5"/>
+  <text class="mono" x="169.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">0</text>
+  <path d="M216.0 373v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="216.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">1</text>
+  <path d="M263.0 373v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="263.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">2</text>
+  <path d="M310.0 373v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="310.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">3</text>
+  <path d="M357.0 373v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="357.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">4</text>
+  <path d="M404.0 373v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="404.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">5</text>
+  <path d="M451.0 373v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="451.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">6</text>
+  <path d="M498.0 373v118" stroke="#ddd5c8" stroke-width="1"/>
+  <text class="mono" x="498.0" y="509" text-anchor="middle" fill="#615c53" font-size="13">7 s</text>
+  <text x="29" y="396" fill="#22211f" font-size="16" font-weight="730">FastGraph</text>
+  <rect class="latency-bar" x="169" y="382" width="67.351" height="18" fill="#d83b2a"/>
+  <text class="mono" x="244.351" y="396" fill="#22211f" font-size="15" font-weight="740">1.433 s</text>
+  <text x="29" y="435" fill="#22211f" font-size="16" font-weight="540">cuVS brute force</text>
+  <rect class="latency-bar" x="169" y="421" width="208.774" height="18" fill="#9b9387"/>
+  <text class="mono" x="385.774" y="435" fill="#22211f" font-size="15" font-weight="560">4.442 s</text>
+  <text x="29" y="474" fill="#22211f" font-size="16" font-weight="540">FAISS FlatL2</text>
+  <rect class="latency-bar" x="169" y="460" width="308.790" height="18" fill="#9b9387"/>
+  <text class="mono" x="485.790" y="474" fill="#22211f" font-size="15" font-weight="560">6.570 s</text>
+</svg>

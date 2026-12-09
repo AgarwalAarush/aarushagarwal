@@ -53,12 +53,6 @@ I developed the **PCA-based search extension**, rewrote and optimized selected *
 
 **From faster graphs to a faster model.** FastGraph delivered the lowest median forward-pass latency across all five tested pileup levels on a four-layer GravNet calorimeter-reconstruction model. At pileup 200, the full forward pass ran in **325 ms**, **16.2× faster than FAISS FlatL2** and **9.8× faster than cuVS brute force**.
 
-| kNN backend | Full GravNet forward pass at pileup 200 |
-| --- | ---: |
-| **FastGraph** | **0.325 s** |
-| cuVS brute force | 3.183 s |
-| FAISS FlatL2 | 5.261 s |
-
 Each forward pass rebuilds the neighbor graph on learned coordinates at every layer. Times are medians over eight events on one NVIDIA A100 80 GB PCIe. Against the same FastGraph pipeline with axis-aligned bins, PCA orientation alone cut median forward latency by **15.5–17.8%** across the five pileup levels.
 
 **The speedup carries through training.** At pileup 200, a complete training step took **1.433 s**, **4.6× faster than FAISS FlatL2** and **3.1× faster than cuVS brute force**, with two timed steps per method. Each step included fresh graph construction, the forward pass, loss, backward pass, and optimizer update.
@@ -75,9 +69,11 @@ That comparison uses **5 million points, 8 features, and 40 neighbors per point*
 
 Times are rounded medians of seven repetitions; speedups use the unrounded medians. The timed region includes PCA estimation, projection, bin construction, and search, with inputs already on the GPU. Data transfer and downstream training are outside that measurement.
 
-Across the evaluated 2–10-dimensional HGCAL workloads at 5 million points and 40 neighbors, the reported **geometric-mean speedup over FAISS-GPU is 10.4×**. The figure below shows how performance changes across those configurations.
+Across the evaluated 2–10-dimensional HGCAL workloads at 5 million points and 40 neighbors, the reported **geometric-mean speedup over FAISS-GPU is 10.4×**. This is a graph-construction result, separate from the full-model benchmarks.
 
-![Graph construction times across 2–10 input dimensions for 5 million HGCAL-derived points and 40 neighbors.](/generated/fastgraph/dimensional-scaling.png "Results from the PCA manuscript. Lower is better; the time axis is logarithmic. GGNN and CAGRA are approximate methods and were not compared at matched recall.")
+![Full GravNet latency at pileup 200. Forward pass: FastGraph 0.325 s, cuVS brute force 3.183 s, FAISS FlatL2 5.261 s. Training step: FastGraph 1.433 s, cuVS brute force 4.442 s, FAISS FlatL2 6.570 s.](/generated/fastgraph/gravnet-end-to-end.svg)
+
+*End-to-end latency with exact kNN backends on the same four-layer GravNet checkpoint at pileup 200. Both panels use the same zero-based seconds scale. Forward medians use eight events; training medians use two timed steps per method.*
 
 ### Engineering Tradeoffs
 
