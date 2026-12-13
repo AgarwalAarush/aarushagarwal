@@ -110,18 +110,16 @@ export default function Home({ projects }) {
                   </a>
                 </div>
                 <p>
-                  Researching dynamic Mixture-of-Experts architectures under
-                  Chenyan Xiong, developing adaptive strategies that expand
-                  model capacity on out-of-distribution data while mitigating
-                  reasoning degradation in continual pretraining.
+                  <span>Dynamic Mixture-of-Experts</span> — Researching adaptive
+                  MoE architectures under Chenyan Xiong that expand model capacity
+                  for out-of-distribution data while preserving reasoning
+                  capabilities during continual pretraining.
                 </p>
                 <p>
-                  Designing autonomous research agents that propose, execute,
-                  and evaluate model-adaptation experiments across tasks and
-                  modalities including vision, clinical, and financial
-                  time-series data, iteratively committing variants that
-                  improve reasoning and task-benchmark performance over dense
-                  backbones.
+                  <span>Autonomous Research Agents</span> — Building agents that
+                  design and run model-adaptation experiments across vision,
+                  clinical, and financial data to improve reasoning and task
+                  performance over dense baselines.
                 </p>
               </>
             }
