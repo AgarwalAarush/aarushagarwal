@@ -176,6 +176,45 @@ export default function Home({ projects }) {
           />
 
           <TimelineItem
+            icon="https://cdn.shopify.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-shopping-bag-full-color-66166b2e55d67988b56b4bd28b63c271e2b9713358cb723070a92bde17ad7d63.svg"
+            iconAlt="Shopify"
+            company="Shopify"
+            role="Machine Learning Engineer Intern"
+            period="Jun 2026 – Present"
+            description={
+              <>
+                <p>
+                  <span>Merchant-Aware Ranking</span> — Improved Shopify’s
+                  Merchant Plus relevance metric by{" "}
+                  <strong className="font-semibold text-[#22211f]">
+                    11 percentage points
+                  </strong>{" "}
+                  by developing a merchant-aware ranking objective and a reusable
+                  auxiliary-loss framework supporting engagement and click-quality
+                  signals.
+                </p>
+                <p>
+                  <span>Query Rewriting &amp; Inference</span> — Pruned and distilled
+                  Qwen3.5 for Shopify’s production query rewriting workload (
+                  <strong className="font-semibold text-[#22211f]">
+                    500M queries/day
+                  </strong>
+                  ), matching production relevance while reducing{" "}
+                  <strong className="font-semibold text-[#22211f]">
+                    p50 latency by 23%
+                  </strong>{" "}
+                  against Shopify’s optimized inference stack.
+                </p>
+                <p>
+                  <span>Feedback-Driven Training</span> — Built a production
+                  feedback pipeline that identifies failed query rewrites and
+                  converts verified failures into preference pairs for targeted
+                  direct preference optimization (DPO).
+                </p>
+              </>
+            }
+          />
+          <TimelineItem
             icon={getAssetUrl("/images/sglang.svg")}
             iconAlt="SGLang"
             company="SGLang & FlashInfer"
@@ -213,45 +252,6 @@ export default function Home({ projects }) {
                     7.7% lower kernel latency
                   </strong>{" "}
                   on a controlled workload.
-                </p>
-              </>
-            }
-          />
-          <TimelineItem
-            icon="https://cdn.shopify.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-shopping-bag-full-color-66166b2e55d67988b56b4bd28b63c271e2b9713358cb723070a92bde17ad7d63.svg"
-            iconAlt="Shopify"
-            company="Shopify"
-            role="Machine Learning Engineer Intern"
-            period="Jun 2026 – Present"
-            description={
-              <>
-                <p>
-                  <span>Merchant-Aware Ranking</span> — Improved Shopify’s
-                  Merchant Plus relevance metric by{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    11 percentage points
-                  </strong>{" "}
-                  by developing a merchant-aware ranking objective and a reusable
-                  auxiliary-loss framework supporting engagement and click-quality
-                  signals.
-                </p>
-                <p>
-                  <span>Query Rewriting &amp; Inference</span> — Pruned and distilled
-                  Qwen3.5 for Shopify’s production query rewriting workload (
-                  <strong className="font-semibold text-[#22211f]">
-                    500M queries/day
-                  </strong>
-                  ), matching production relevance while reducing{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    p50 latency by 23%
-                  </strong>{" "}
-                  against Shopify’s optimized inference stack.
-                </p>
-                <p>
-                  <span>Feedback-Driven Training</span> — Built a production
-                  feedback pipeline that identifies failed query rewrites and
-                  converts verified failures into preference pairs for targeted
-                  direct preference optimization (DPO).
                 </p>
               </>
             }
