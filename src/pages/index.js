@@ -186,40 +186,35 @@ export default function Home({ projects }) {
             description={
               <>
                 <p>
-                  <span>FP8 GEMM Autotuning:</span> Corrected L2 cache contamination
-                  and latency measurement errors in SGLang&apos;s block-wise GEMM
-                  tuner, improving how it selects kernel configurations. The
-                  resulting configuration achieved{" "}
+                  <span>GPU Kernel Caching</span> — Reduced warm GEMM autotuning
+                  time by{" "}
+                  <strong className="font-semibold text-[#22211f]">45%</strong>{" "}
+                  and first-call latency by{" "}
+                  <strong className="font-semibold text-[#22211f]">88%</strong>{" "}
+                  through persistent CuTe-DSL kernel caching across GPU architectures.
+                </p>
+                <p>
+                  <span>CUDA Memory Safety</span> — Resolved GPU memory corruption
+                  in FlashInfer under CUDA MPS using PTX-level workspace sizing,
+                  eliminating out-of-bounds writes while preserving CUDA Graph
+                  compatibility.
+                </p>
+                <p>
+                  <span>MoE Memory Optimization</span> — Reduced peak GPU memory
+                  for 384-expert MoE benchmark reference computation by{" "}
+                  <strong className="font-semibold text-[#22211f]">61%</strong>,
+                  enabling previously out-of-memory benchmarks to run on a single GPU.
+                </p>
+                <p>
+                  <span>GEMM Autotuning</span> — Corrected a{" "}
+                  <strong className="font-semibold text-[#22211f]">
+                    10× latency measurement error
+                  </strong>{" "}
+                  and L2 cache bias in SGLang’s FP8 GEMM autotuner, achieving{" "}
                   <strong className="font-semibold text-[#22211f]">
                     7.7% lower kernel latency
                   </strong>{" "}
-                  on a controlled RTX 4090 workload.
-                </p>
-                <p>
-                  <span>GPU Memory Safety:</span> Diagnosed FlashInfer&apos;s Gated
-                  DeltaNet prefill memory corruption under CUDA MPS and developed
-                  a fix that prevents out-of-bounds tensor-map writes under
-                  reduced GPU allocations. Built a cached device-level probe to
-                  size workspaces from hardware SM-ID bounds while preserving
-                  CUDA graph capture compatibility.
-                </p>
-                <p>
-                  <span>Persistent Kernel Caching:</span> Implemented CuTe-DSL disk
-                  caching for FlashInfer&apos;s MXFP8 GEMM runners, allowing
-                  compiled kernels to survive process restarts. Reduced
-                  first-call time from{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    330 ms to 40 ms
-                  </strong>{" "}
-                  on a Blackwell warp split-K workload. Added architecture-specific
-                  cache keys, source-based invalidation, and automatic
-                  recompilation when cached kernels cannot be reused.
-                </p>
-                <p>
-                  <span>MoE Tuner Reliability:</span> Fixed nullable quantization
-                  metadata parsing in SGLang&apos;s Triton MoE tuner, preventing
-                  configuration errors and correctly distinguishing channel,
-                  tensor, block, and grouped quantization recipes.
+                  on a controlled workload.
                 </p>
               </>
             }
