@@ -228,40 +228,32 @@ export default function Home({ projects }) {
             description={
               <>
                 <p>
-                  <span>Merchant-Aware Ranking:</span> Designed and implemented
-                  a reusable auxiliary-loss framework for Shopify&apos;s search
-                  reranker. Used it to develop a merchant-aware training objective
-                  for merchant-intent queries, improving Shopify&apos;s Merchant
-                  Plus relevance metric by{" "}
+                  <span>Merchant-Aware Ranking</span> — Improved Shopify’s
+                  Merchant Plus relevance metric by{" "}
                   <strong className="font-semibold text-[#22211f]">
                     11 percentage points
-                  </strong>
-                  . The framework enabled future work on incorporating signals
-                  such as user engagement and high-quality clicks.
-                </p>
-                <p>
-                  <span>Query Rewriting &amp; Inference:</span> Pruned and
-                  distilled Qwen3.5 for Shopify&apos;s production query rewriting
-                  workload (
-                  <strong className="font-semibold text-[#22211f]">
-                    500M queries per day
-                  </strong>
-                  ), matching the live model&apos;s search relevance and serving
-                  faster across nearly every tested load and latency percentile on
-                  production NVIDIA B200 MIG slices. Cut{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    p50 latency by 23% against Shopify&apos;s tuned in-house
-                    inference stack
                   </strong>{" "}
-                  by optimizing TurboMind with CUDA Graphs, programmatic
-                  dependent launch (PDL), custom INT8 decode kernels, and FP8
-                  prefill.
+                  by developing a merchant-aware ranking objective and a reusable
+                  auxiliary-loss framework supporting engagement and click-quality
+                  signals.
                 </p>
                 <p>
-                  <span>Feedback-Driven Training:</span> Built a pipeline that
-                  mines failed query rewrites from production and turns verified
-                  failures into preference pairs for targeted direct preference
-                  optimization (DPO).
+                  <span>Query Rewriting &amp; Inference</span> — Pruned and distilled
+                  Qwen3.5 for Shopify’s production query rewriting workload (
+                  <strong className="font-semibold text-[#22211f]">
+                    500M queries/day
+                  </strong>
+                  ), matching production relevance while reducing{" "}
+                  <strong className="font-semibold text-[#22211f]">
+                    p50 latency by 23%
+                  </strong>{" "}
+                  against Shopify’s optimized inference stack.
+                </p>
+                <p>
+                  <span>Feedback-Driven Training</span> — Built a production
+                  feedback pipeline that identifies failed query rewrites and
+                  converts verified failures into preference pairs for targeted
+                  direct preference optimization (DPO).
                 </p>
               </>
             }
