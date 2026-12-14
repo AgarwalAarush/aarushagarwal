@@ -184,17 +184,7 @@ export default function Home({ projects }) {
             description={
               <>
                 <p>
-                  <span>Merchant-Aware Ranking</span> — Improved Shopify’s
-                  Merchant Plus relevance metric by{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    11 percentage points
-                  </strong>{" "}
-                  by developing a merchant-aware ranking objective and a reusable
-                  auxiliary-loss framework supporting engagement and click-quality
-                  signals.
-                </p>
-                <p>
-                  <span>Query Rewriting &amp; Inference</span> — Pruned, distilled,
+                  <span>Query Rewriting &amp; Inference</span> — Pruned, trained,
                   and deployed Qwen3.5 to Shopify’s production query rewriting
                   pipeline (
                   <strong className="font-semibold text-[#22211f]">
@@ -203,8 +193,18 @@ export default function Home({ projects }) {
                   ), matching existing search relevance while reducing{" "}
                   <strong className="font-semibold text-[#22211f]">
                     p50 latency by 23%
-                  </strong>
-                  .
+                  </strong>{" "}
+                  through GPU kernel and inference engine optimizations.
+                </p>
+                <p>
+                  <span>Merchant-Aware Ranking</span> — Improved Shopify’s
+                  Merchant Plus relevance metric by{" "}
+                  <strong className="font-semibold text-[#22211f]">
+                    11 percentage points
+                  </strong>{" "}
+                  by developing a merchant-aware ranking objective and a reusable
+                  auxiliary-loss framework supporting engagement and click-quality
+                  signals.
                 </p>
                 <p>
                   <span>Feedback-Driven Training</span> — Built a production
