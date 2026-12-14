@@ -194,16 +194,17 @@ export default function Home({ projects }) {
                   signals.
                 </p>
                 <p>
-                  <span>Query Rewriting &amp; Inference</span> — Pruned and distilled
-                  Qwen3.5 for Shopify’s production query rewriting workload (
+                  <span>Query Rewriting &amp; Inference</span> — Pruned, distilled,
+                  and deployed Qwen3.5 to Shopify’s production query rewriting
+                  pipeline (
                   <strong className="font-semibold text-[#22211f]">
                     500M queries/day
                   </strong>
-                  ), matching production relevance while reducing{" "}
+                  ), matching existing search relevance while reducing{" "}
                   <strong className="font-semibold text-[#22211f]">
                     p50 latency by 23%
-                  </strong>{" "}
-                  against Shopify’s optimized inference stack.
+                  </strong>
+                  .
                 </p>
                 <p>
                   <span>Feedback-Driven Training</span> — Built a production
