@@ -184,9 +184,9 @@ export default function Home({ projects }) {
             description={
               <>
                 <p>
-                  <span>Query Rewriting &amp; Inference</span> — Pruned, trained,
-                  and deployed Qwen3.5 to Shopify’s production query rewriting
-                  pipeline (
+                  <span>Query Rewriting &amp; Inference</span> — Trained, optimized,
+                  and deployed a pruned Qwen3.5 to Shopify’s production query
+                  rewriting pipeline (
                   <strong className="font-semibold text-[#22211f]">
                     500M queries/day
                   </strong>
