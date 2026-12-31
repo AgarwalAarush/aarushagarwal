@@ -11,7 +11,7 @@ image: "/images/haven/haven.png"
 images:
   - "/images/haven/haven.png"
   - "/images/haven/tech-stack.png"
-# ranking: 4
+ranking: 4
 homepage:
   award: "1st Place, YC + Fetch.AI · Best Startup · CalHacks 12.0"
   competitionScale: "Among 2,000+ participants"

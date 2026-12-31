@@ -37,7 +37,7 @@ export default function ProjectPage({ project }) {
   return (
     <main className="workPage">
       <Head>
-        <title>{title} — Aarush Agarwal</title>
+        <title>{title + " — Aarush Agarwal"}</title>
         <meta name="description" content={summary} />
       </Head>
       <CloseWork project={project} />
