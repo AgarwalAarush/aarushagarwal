@@ -7,7 +7,6 @@ category: "research"
 description: "Exact GPU neighbor graphs for geometric deep learning. Up to 16.2× faster full-model GravNet inference than FAISS FlatL2."
 paper: "https://arxiv.org/abs/2511.10442"
 github: "https://github.com/AgarwalAarush/FastGraphCompute"
-upstream: "https://github.com/jkiesele/FastGraphCompute"
 technologies:
   - C++
   - CUDA
@@ -49,7 +48,7 @@ I developed the **PCA-based search extension**, rewrote and optimized selected *
 
 - **Algorithm development.** Developed the compact, data-adaptive search extension and its use of projected bounds with full-dimensional distance calculations.
 - **GPU performance engineering.** Reworked selected kernels around compile-time specialization and optimized their performance across the supported binning dimensions.
-- **Framework integration.** Worked on C++ operator registration, autograd, and TorchScript support for the axis-aligned path, with changes [merged upstream](https://github.com/jkiesele/FastGraphCompute/commit/e159744371356426903b99c57a29cbae6f80de3d).
+- **Framework integration.** Worked on C++ operator registration, autograd, and TorchScript support for the axis-aligned path, with changes [merged into FastGraphCompute](https://github.com/jkiesele/FastGraphCompute/commit/e159744371356426903b99c57a29cbae6f80de3d).
 - **Paper and analysis.** Rebuilt the manuscript’s method explanation, exactness argument, experimental analysis, and discussion of where the approach performs well and where it does not.
 
 ### Performance

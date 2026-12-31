@@ -17,7 +17,7 @@ export function loadProjects() {
     if (data.ignore) return [];
     const links = [
       ['Paper',data.paper], ['Demo',data.demo], ['Code',data.github], ['Devpost',data.devpost],
-      [id === 'DynamicMoE' ? 'Lab' : 'Website',data.website], ['Deck',data.deck], ['Upstream',data.upstream],
+      [id === 'DynamicMoE' ? 'Lab' : 'Website',data.website], ['Deck',data.deck],
     ].filter(([,href]) => href && /^https?:/.test(href));
     const artwork = id === 'FastGraph' ? ['cover', ...fastGraph] : [
       ...(data.visual ? [data.visual] : []),
