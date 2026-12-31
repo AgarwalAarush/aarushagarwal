@@ -1,4 +1,5 @@
 ---
+ignore: true
 subtitle: "A voice assistant across iPhone and Mac"
 summary: "We connected a voice interface on iPhone to a permissioned Mac bridge, with a graph that keeps track of past conversations."
 headline: "Carrying context from a phone to a Mac"

@@ -14,9 +14,6 @@ const embeds = {
   'fastgraph-binstepper-embed': ['/api/fastgraph-diagram?kind=binstepper', 'Expanding search shells and stopping bound', 610],
   'circuit-embed': ['/api/circuit-diagram', 'AutoReflex hardware circuit diagram', 560],
   'software-embed': ['/api/software-diagram', 'AutoReflex software architecture', 420],
-  'abyss-embed': ['/api/abyss-diagram', 'Abyss system architecture', 730],
-  'abyss-dataflow-embed': ['/api/abyss-dataflow', 'Abyss data flow', 610],
-  'abyss-infra-embed': ['/api/abyss-infra-diagram', 'Abyss infrastructure', 605],
 };
 
 function Preformatted({ children }) {
