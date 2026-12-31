@@ -1,4 +1,7 @@
 ---
+subtitle: "Exact GPU graphs for particle physics"
+summary: "I developed the PCA search method and optimized CUDA kernels. A full GravNet forward pass fell from 5.26 s to 325 ms at the highest pileup tested."
+headline: "Building exact neighbor graphs on a GPU"
 title: "FastGraph"
 category: "research"
 description: "Exact GPU neighbor graphs for geometric deep learning. Up to 16.2× faster full-model GravNet inference than FAISS FlatL2."

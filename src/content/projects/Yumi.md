@@ -1,4 +1,7 @@
 ---
+subtitle: "Choosing a restaurant with friends"
+summary: "We turned everyone’s preferences into a shortlist of restaurants and booked the table by phone. Third overall at HackHarvard."
+headline: "Getting a group to agree on dinner"
 title: "Yumi"
 description: "**3rd Place at HackHarvard 2025.** Agentic social food network that builds structured taste profiles from natural language, then coordinates preferences across friend groups to surface restaurants that work for everyone — not just the loudest voice."
 github: "https://github.com/scrappydevs/yumi"

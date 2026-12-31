@@ -1,4 +1,7 @@
 ---
+subtitle: "A shared whiteboard with an AI tutor"
+summary: "Our tutor follows the student’s work and draws explanations as they go. First place at CMU’s Claude Builder Hackathon."
+headline: "A tutor that sees the whole whiteboard"
 title: "Mimir"
 description: "**1st Place at CMU Claude Builder Hackathon** An AI tutoring workspace that promotes deep understanding through full-context reasoning, live guidance, and generative visualizations."
 github: "https://github.com/beeler-devs/Mimir"

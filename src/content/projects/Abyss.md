@@ -1,4 +1,7 @@
 ---
+subtitle: "A voice assistant across iPhone and Mac"
+summary: "We connected a voice interface on iPhone to a permissioned Mac bridge, with a graph that keeps track of past conversations."
+headline: "Carrying context from a phone to a Mac"
 title: "Abyss"
 description: "A voice-first AI assistant that lives on your iPhone, learns you over time through a context graph, and reaches deeper tools through a permissioned macOS bridge — built for the way people actually work."
 ranking: 6

@@ -1,4 +1,7 @@
 ---
+subtitle: "Live feedback on exercise form"
+summary: "We turned phone video into movement feedback for physical therapy exercises. First place at HackCMU."
+headline: "Following an exercise with a phone camera"
 title: "Medicly"
 description: "**1st Place at HackCMU** AI-powered physical therapy platform that uses real-time pose detection and LLM-driven form feedback to make rehabilitation measurable — giving patients live corrections and clinicians observable recovery data beyond the clinic."
 github: "https://github.com/scrappydevs/medicly"

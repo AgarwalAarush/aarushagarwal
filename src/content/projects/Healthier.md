@@ -1,4 +1,7 @@
 ---
+subtitle: "At-home check-ins for older adults"
+summary: "We built a prototype for voice journals, medication checks and fall detection. Second in healthcare at NexHacks."
+headline: "Connecting daily check-ins to clinical care"
 title: "Healthier"
 description: "**2nd Place in Healthcare at NexHacks** An AI-powered care layer that makes senior care observable through multimodal sensing, real-time feedback, and clinician-facing risk insights."
 github: "https://github.com/scrappydevs/healthier"

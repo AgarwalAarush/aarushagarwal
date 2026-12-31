@@ -1,4 +1,7 @@
 ---
+subtitle: "Table tennis from a single camera"
+summary: "We tracked the ball and reconstructed player movement in 3D from ordinary match footage."
+headline: "Reading a rally from one camera"
 title: "ProVision"
 github: "https://github.com/scrappydevs/ProVision"
 description: "AI Moneyball for Table Tennis. Transforms match film and tournament footage captured by 2D camera into actionable insights backed by tracked ball trajectories, 3D biomechanics, and Moneyball-grade analytics in minutes."
