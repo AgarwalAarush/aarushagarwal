@@ -84,3 +84,14 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
   .customSelection ::selection { background: transparent; color: inherit; }
 }
 @media (forced-colors: active) { .selectionLayer { display: none; } }
+.preferences,.schemes { display:flex;align-items:center;gap:6px }
+.preferences button { display:grid;place-items:center;width:26px;height:28px;border-radius:50%;color:var(--soft);transition:transform .18s var(--ease), color .16s; }
+.preferences button:is(:hover,[aria-pressed=true]) { color:var(--ink) }
+.preferences button:active { transform:scale(.9) }
+.schemes { gap:0;border-radius:24px;background:var(--fill);padding:2px }
+.schemes button { width:24px;height:24px }
+.schemes button[aria-pressed=true] { background:var(--surface);box-shadow:0 1px 3px #00000010 }
+@media(pointer:coarse) { .preferences button{width:36px;height:36px}.schemes button{width:32px;height:32px} }
+@media(prefers-reduced-motion:no-preference) {
+  .portfolio { transition: background-color .4s ease, color .4s ease }
+}

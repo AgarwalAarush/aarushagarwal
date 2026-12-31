@@ -1,3 +1,4 @@
+import { Preferences } from '../components/portfolio/Preferences';
 import '../styles/globals.css';
 import '../styles/portfolio.css';
 import { ThemeProvider } from 'next-themes';
@@ -10,7 +11,7 @@ export default function MyApp({ Component, pageProps, router }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-      {portfolio ? <div className="portfolio">{page}<Selection /></div> : <Layout>{page}</Layout>}
+      {portfolio ? <Preferences><div className="portfolio">{page}<Selection /></div></Preferences> : <Layout>{page}</Layout>}
     </ThemeProvider>
   );
 }
