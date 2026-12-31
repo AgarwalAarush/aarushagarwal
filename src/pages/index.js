@@ -1,15 +1,13 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
-import Head from "next/head";
-import Link from "next/link";
-import { Link2 } from "lucide-react";
-import TimelineItem from "../components/TimelineItem";
-import HomepageHero from "../components/home/HomepageHero";
-import ProjectShowcase from "../components/home/ProjectShowcase";
-import SectionNavigator from "../components/home/SectionNavigator";
-import SectionHeading from "../components/home/SectionHeading";
-import { getAssetUrl, getSiteOrigin } from "../lib/assets";
+import { useState } from 'react';
+import Head from 'next/head';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ChevronDown } from 'lucide-react';
+import { Controls } from '../components/portfolio/Preferences';
+import { useRestoreWork, WorkLink } from '../components/portfolio/WorkHistory';
+import Visual, { Sources } from '../components/portfolio/Visual';
+import { loadProjects } from '../lib/portfolio';
+import { getAssetUrl, getSiteOrigin } from '../lib/assets';
 
 const siteOrigin = getSiteOrigin() || "https://www.aarushagarwal.dev";
 
@@ -63,339 +61,112 @@ const personStructuredData = {
   ],
 };
 
-export default function Home({ projects }) {
+function Entry({ work, expanded, toggle }) {
+  const { id, title, preview, subtitle, summary, links } = work;
+  const open = expanded === id;
+  const target = 'preview-'+id;
+  const trigger = {
+    onClick: () => toggle(open ? null : id),
+    'aria-expanded': open,
+    'aria-controls': target,
+    'data-cue': open ? 'close' : 'open',
+  };
+
   return (
-    <div className="homepage-shell min-h-screen bg-[#f4f1eb] text-[#171716]">
-      <Head>
-        <title>Aarush Agarwal — ML Systems, Research, and Products</title>
-        <meta
-          name="description"
-          content="ML systems, AI products, and research by Aarush Agarwal."
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personStructuredData),
-          }}
-        />
-      </Head>
-
-      <HomepageHero />
-
-      <main className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28 xl:pr-[240px]">
-        <section id="research" className="scroll-mt-10 pb-28 lg:pb-40">
-          <SectionHeading
-            number="01"
-            eyebrow="Systems / Intelligence"
-            title="Research"
-          />
-
-          <TimelineItem
-            icon={getAssetUrl("/images/moe-research/lti-logo.png")}
-            iconAlt="CMU Language Technologies Institute"
-            company="CMU Language Technologies Institute"
-            role=""
-            period="Jan 2026 – Present"
-            description={
-              <>
-                <div>
-                  <a
-                    href="https://www.cs.cmu.edu/~cxcscmu/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 underline decoration-[#d83b2a]/40 focus-visible:outline-offset-4"
-                  >
-                    <Link2 aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                    CXC Research Group
-                  </a>
-                </div>
-                <p>
-                  <span>Dynamic Mixture-of-Experts</span> — Researching adaptive
-                  MoE architectures under Chenyan Xiong that expand model capacity
-                  for out-of-distribution data while preserving reasoning
-                  capabilities during continual pretraining.
-                </p>
-                <p>
-                  <span>Autonomous Research Agents</span> — Building agents that
-                  design and run model-adaptation experiments across vision,
-                  clinical, and financial data to improve reasoning and task
-                  performance over dense baselines.
-                </p>
-              </>
-            }
-          />
-          <TimelineItem
-            icon={getAssetUrl("/images/cern.png")}
-            iconAlt="CERN"
-            company="CMU Cosmology Laboratory & CERN"
-            role="CUDA Researcher"
-            period="Aug 2024 – Oct 2025"
-            description={
-              <>
-                <div className="flex flex-col items-start gap-1">
-                  <a
-                    href="https://arxiv.org/abs/2511.10442"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 underline decoration-[#d83b2a]/40 focus-visible:outline-offset-4"
-                  >
-                    <Link2 aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                    FastGraph on arXiv
-                  </a>
-                  <Link
-                    href="/projects/FastGraph"
-                    className="inline-flex items-center gap-2 underline decoration-[#d83b2a]/40 focus-visible:outline-offset-4"
-                  >
-                    <Link2 aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                    FastGraph Case Study
-                  </Link>
-                </div>
-                <p>
-                  First-authored FastGraph, a PyTorch-integrated CUDA library
-                  for exact GPU k-nearest-neighbor graph construction using
-                  PCA-subspace pruning. Achieved the lowest median latency across
-                  all five tested detector pileup levels, accelerating four-layer
-                  GravNet forward passes by{" "}
-                  <strong className="font-semibold text-[#22211f]">16.2×</strong>{" "}
-                  and complete training steps by{" "}
-                  <strong className="font-semibold text-[#22211f]">4.6×</strong>{" "}
-                  over FAISS FlatL2 at the highest pileup.
-                </p>
-              </>
-            }
-            isLast
-          />
-        </section>
-
-        <section id="experience" className="scroll-mt-10 pb-28 lg:pb-40">
-          <SectionHeading
-            number="02"
-            eyebrow="Industry / Practice"
-            title="Experience"
-            description="Machine-learning engineering, open-source ML systems, and investment work across commerce, fraud, search, and early-stage technology."
-          />
-
-          <TimelineItem
-            icon="https://cdn.shopify.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-shopping-bag-full-color-66166b2e55d67988b56b4bd28b63c271e2b9713358cb723070a92bde17ad7d63.svg"
-            iconAlt="Shopify"
-            company="Shopify"
-            role="Machine Learning Engineer Intern"
-            period="Jun 2026 – Present"
-            description={
-              <>
-                <p>
-                  <span>Query Rewriting &amp; Inference</span> — Trained, optimized,
-                  and deployed a pruned Qwen3.5 to Shopify’s production query
-                  rewriting pipeline (
-                  <strong className="font-semibold text-[#22211f]">
-                    500M queries/day
-                  </strong>
-                  ), matching existing search relevance while reducing{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    p50 latency by 23%
-                  </strong>{" "}
-                  through GPU kernel and inference engine optimizations.
-                </p>
-                <p>
-                  <span>Merchant-Aware Ranking</span> — Improved Shopify’s
-                  Merchant Plus relevance metric by{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    11 percentage points
-                  </strong>{" "}
-                  by developing a merchant-aware ranking objective and a reusable
-                  auxiliary-loss framework supporting engagement and click-quality
-                  signals.
-                </p>
-                <p>
-                  <span>Feedback-Driven Training</span> — Built a production
-                  feedback pipeline that identifies failed query rewrites and
-                  converts verified failures into preference pairs for targeted
-                  direct preference optimization (DPO).
-                </p>
-              </>
-            }
-          />
-          <TimelineItem
-            icon={getAssetUrl("/images/sglang.svg")}
-            iconAlt="SGLang"
-            company="SGLang & FlashInfer"
-            role="Open-Source ML Systems Contributor"
-            period="November 2026 – Present"
-            description={
-              <>
-                <p>
-                  <span>GPU Kernel Caching</span> — Reduced warm GEMM autotuning
-                  time by{" "}
-                  <strong className="font-semibold text-[#22211f]">45%</strong>{" "}
-                  and first-call latency by{" "}
-                  <strong className="font-semibold text-[#22211f]">88%</strong>{" "}
-                  through persistent CuTe-DSL kernel caching across GPU architectures.
-                </p>
-                <p>
-                  <span>CUDA Memory Safety</span> — Resolved GPU memory corruption
-                  in FlashInfer under CUDA MPS using PTX-level workspace sizing,
-                  eliminating out-of-bounds writes while preserving CUDA Graph
-                  compatibility.
-                </p>
-                <p>
-                  <span>MoE Memory Optimization</span> — Reduced peak GPU memory
-                  for 384-expert MoE benchmark reference computation by{" "}
-                  <strong className="font-semibold text-[#22211f]">61%</strong>,
-                  enabling previously out-of-memory benchmarks to run on a single GPU.
-                </p>
-                <p>
-                  <span>GEMM Autotuning</span> — Corrected a{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    10× latency measurement error
-                  </strong>{" "}
-                  and L2 cache bias in SGLang’s FP8 GEMM autotuner, achieving{" "}
-                  <strong className="font-semibold text-[#22211f]">
-                    7.7% lower kernel latency
-                  </strong>{" "}
-                  on a controlled workload.
-                </p>
-              </>
-            }
-          />
-          <TimelineItem
-            icon={getAssetUrl("/images/felicis.png")}
-            iconAlt="Felicis"
-            company="Felicis"
-            role="Venture Fellow"
-            period="January 2026 – June 2026"
-            description={
-              <>
-                <p>
-                  Co-organized Felicis × CMU VentureHacks, selecting 53 builders
-                  from 150+ applicants for an eight-hour build sprint that
-                  produced 20 project demos; awarded $10K+ in prizes and hosted
-                  an AMA with a Skild AI founding researcher.
-                </p>
-                <p>
-                  <span>AI Venture Research:</span> Conducted startup diligence
-                  and market research on emerging AI companies and technical
-                  market shifts alongside the Felicis team.
-                </p>
-              </>
-            }
-          />
-          <TimelineItem
-            icon="https://cdn.shopify.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-shopping-bag-full-color-66166b2e55d67988b56b4bd28b63c271e2b9713358cb723070a92bde17ad7d63.svg"
-            iconAlt="Shopify"
-            company="Shopify"
-            role="Machine Learning Engineer Intern"
-            period="May 2025 – Aug 2025"
-            description={
-              <>
-                <p>
-                  <span>Fraud Detection:</span> Improved buyer-fraud detection
-                  accuracy by 3% and reduced training iteration time by 70%
-                  through dimensionality reduction, importance-based feature
-                  pruning, and BigQuery/Dataflow + Vertex AI pipeline rebuilds.
-                </p>
-                <p>
-                  <span>AI Agent Network:</span> Co-filed a patent for a
-                  distributed multi-agent system that decomposes tasks with a
-                  Neo4j dependency graph and executes subtasks across
-                  specialized agents in parallel.
-                </p>
-                <p>
-                  <span>Sequence Modeling:</span> Designed transformer-based
-                  fraud models with embeddings and temporal attention over
-                  transaction sequences.
-                </p>
-              </>
-            }
-            isLast
-          />
-        </section>
-
-        <section id="projects" className="scroll-mt-10 pb-16">
-          <SectionHeading
-            number="03"
-            eyebrow="Selected Work"
-            title="Projects"
-            description="A focused set of systems that connect models, hardware, and interfaces to real outcomes."
-          />
-          <ProjectShowcase projects={projects} />
-        </section>
-      </main>
-
-      <SectionNavigator />
-    </div>
+    <li className="workItem" id={'work-'+id}>
+      <div className="workLine">
+        <WorkLink id={id} origin={'title-'+id} expanded={expanded}>{title}</WorkLink>
+        <button {...trigger} aria-label={'Preview '+title}>
+          <span>{subtitle}</span>
+          <ChevronDown size={15} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="reveal" id={target} inert={!open} aria-hidden={!open}>
+        <div>
+          <div className="workDetail">
+            <WorkLink id={id} expanded={expanded} origin={'media-'+id} className="workThumb" aria-label={'Read '+title}>
+              <Visual src={preview} title={title} preview />
+            </WorkLink>
+            <div>
+              <p>{summary}</p>
+              <div className="sourceLinks">
+                <WorkLink id={id} origin={'read-'+id} expanded={expanded}>Read</WorkLink>
+                <Sources links={links.slice(0,3)} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
   );
 }
 
-export async function getStaticProps() {
-	const projectFiles = fs.readdirSync(
-		path.join(process.cwd(), "src/content/projects")
-	);
-	const projects = projectFiles
-		.map((filename) => {
-			const id = filename.replace(".md", "");
-			const markdownWithMeta = fs.readFileSync(
-				path.join(process.cwd(), "src/content/projects", filename),
-				"utf-8"
-			);
-			const { data: frontmatter } = matter(markdownWithMeta);
-			if (frontmatter.ignore === true || frontmatter.category === 'research') return null;
-			const homepage = frontmatter.homepage
-				? {
-						...frontmatter.homepage,
-						cardImage: frontmatter.homepage.cardImage
-							? getAssetUrl(frontmatter.homepage.cardImage)
-							: null,
-					}
-				: null;
-			return {
-				id,
-				title: frontmatter.title || "Untitled Project",
-				description: frontmatter.description || "No description available",
-				image: frontmatter.image ? getAssetUrl(frontmatter.image) : null,
-				images: frontmatter.images ? frontmatter.images.map(img => getAssetUrl(img)) : null,
-				icon: frontmatter.icon ? getAssetUrl(frontmatter.icon) : null,
-				github: frontmatter.github || null,
-				demo: frontmatter.demo || null,
-				technologies: frontmatter.technologies || [],
-				ranking: frontmatter.ranking || 999,
-				homepage,
-			};
-		})
-		.filter(Boolean)
-		.sort((a, b) => a.ranking - b.ranking);
+export default function Home({ projects }) {
+  const [expanded, toggle] = useState(useRestoreWork());
+  return (
+    <main className="profile">
+      <Head>
+        <title>Aarush Agarwal — ML Systems &amp; Research</title>
+        <meta name="description" content="Aarush Agarwal’s research at Carnegie Mellon, machine learning work at Shopify, GPU systems contributions and projects with friends." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }} />
+      </Head>
+      <header>
+        <div className="profileTop">
+          <Image priority unoptimized width={64} height={64} alt="Aarush Agarwal" src={getAssetUrl('/images/profile-pic.jpeg')} />
+          <Controls />
+        </div>
+        <h1>Aarush Agarwal</h1>
+        <p>ML systems &amp; research</p>
+        <nav aria-label="Contact and profiles">
+          <a href="mailto:aarusha@andrew.cmu.edu">Email</a>
+          <a href={personStructuredData.sameAs[0]}>GitHub</a>
+          <a href={personStructuredData.sameAs[1]}>LinkedIn</a>
+          <a href="/documents/Resume%20-%20Aarush%20Agarwal.pdf">Résumé</a>
+        </nav>
+      </header>
+      <div className="bio">
+        <p>
+          I study AI at <a href="https://www.cs.cmu.edu/">Carnegie Mellon</a>. In the <a href="https://www.cs.cmu.edu/~cxcscmu/">CXC group</a>,
+          I research how language models can learn new things without forgetting what they already know.
+        </p>
+        <p>
+          At <a className="org" href="https://www.shopify.com/"><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</a>,
+          I trained and deployed a model that rewrites 500 million search queries a day.
+          I also contribute to <a href="https://github.com/sgl-project/sglang">SGLang</a> and <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a>.
+        </p>
+        <p>
+          I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>.
+          In our work with <a className="org" href="https://home.cern/"><Image unoptimized src={getAssetUrl('/images/cern.png')} width={16} height={16} alt="" />CERN</a>,
+          we sped up a particle reconstruction model by up to 16.2× compared with FAISS FlatL2.
+        </p>
+      </div>
+      {['research','projects'].map(group => (
+        <section id={group} key={group}>
+          <h2>{group === 'research' ? 'Selected work' : 'Built with friends'}</h2>
+          <ul>
+            {projects.filter(item => item.group === group).map(item => (
+              <Entry work={item} key={item.id} expanded={expanded} toggle={toggle} />
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section id="experience" className="earlier">
+        <h2>Previously</h2>
+        <p>As a venture fellow at <a href="https://www.felicis.com/">Felicis</a>, I helped run VentureHacks at CMU.
+          We brought 53 builders together for eight hours and ended the day with 20 demos.</p>
+        <p>My first summer at Shopify, I worked on fraud detection. I cut training iteration time by 70% and improved buyer fraud detection accuracy by 3%.</p>
+      </section>
+      <footer>
+        <a href="mailto:aarusha@andrew.cmu.edu">aarusha@andrew.cmu.edu</a>
+        <a href="https://www.instagram.com/aarush_agarwal_43/">Instagram</a>
+        <Link href="/notes" prefetch={false}>Notes</Link>
+      </footer>
+    </main>
+  );
+}
 
-	// Load blog posts from markdown files
-	const blogDir = path.join(process.cwd(), "src/content/thoughts");
-	let posts = [];
-	
-	if (fs.existsSync(blogDir)) {
-		const filenames = fs.readdirSync(blogDir);
-		posts = filenames
-			.filter(name => name.endsWith('.md'))
-			.map((filename) => {
-				const slug = filename.replace('.md', '');
-				const fullPath = path.join(blogDir, filename);
-				const fileContents = fs.readFileSync(fullPath, 'utf8');
-				const { data: frontmatter } = matter(fileContents);
-
-				return {
-					slug,
-					title: frontmatter.title || "Untitled",
-					excerpt: frontmatter.excerpt || "",
-					date: frontmatter.date || null,
-					readingTime: frontmatter.readingTime ?? 5,
-					published: frontmatter.published !== false,
-				};
-			})
-			.filter(post => post.published) // Only show published posts
-			.sort((a, b) => new Date(b.date) - new Date(a.date)); // Sort by date, newest first
-	}
-
-	return {
-		props: {
-			projects,
-			posts,
-		},
-		revalidate: 60,
-	};
+export function getStaticProps() {
+  const projects = loadProjects().map(({ id, title, subtitle, summary, group, preview, links }) =>
+    ({ id, title, subtitle, summary, group, preview, links }));
+  return { props: { projects } };
 }

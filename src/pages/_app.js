@@ -1,3 +1,4 @@
+import { WorkHistory } from '../components/portfolio/WorkHistory';
 import { Preferences } from '../components/portfolio/Preferences';
 import '../styles/globals.css';
 import '../styles/portfolio.css';
@@ -11,7 +12,7 @@ export default function MyApp({ Component, pageProps, router }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-      {portfolio ? <Preferences><div className="portfolio">{page}<Selection /></div></Preferences> : <Layout>{page}</Layout>}
+      {portfolio ? <Preferences><WorkHistory><div className="portfolio">{page}<Selection /></div></WorkHistory></Preferences> : <Layout>{page}</Layout>}
     </ThemeProvider>
   );
 }
