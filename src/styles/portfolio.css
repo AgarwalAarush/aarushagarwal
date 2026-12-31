@@ -193,6 +193,7 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
   .workStage:not(:hover):not(:focus-within) .round { opacity:0 }
 }
 .workCaption { margin-top:clamp(22px,6.2svh,58px);color:var(--ink);line-height:22px }
+.conceptLabel { color:var(--soft) }
 .workDots { display:flex;align-items:center }
 .workDots button { width:17px;height:26px;display:grid;place-items:center }
 .workDots button:after { content:'';width:5px;height:5px;background:var(--ink);opacity:.18;border-radius:50% }

@@ -47,6 +47,7 @@ export default function Gallery({ project }) {
   const area = useRef(null);
   const play = useCue();
   const count = gallery.length;
+  const concept = slide === 0 && project.conceptAlt;
   const step = delta => setSlide(i => (i + delta + count) % count);
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export default function Gallery({ project }) {
         onTouchStart={e => { start.current = e.touches.length === 1 ? e.touches[0] : null; }}
         onTouchCancel={() => { start.current = null; }} onTouchEnd={swipe}>
         <div key={slide} className="workSlide">
-          <Visual src={gallery[slide]} title={title+' · '+(slide+1)+' of '+count} />
+          <Visual src={gallery[slide]} title={concept || title+' · '+(slide+1)+' of '+count} />
         </div>
         {count > 1 && <>
           <button aria-label="Previous image" data-cue="glass" className="round previous" onClick={() => step(-1)}><ChevronLeft size={17}/></button>
@@ -90,7 +91,7 @@ export default function Gallery({ project }) {
         </>}
       </div>
       <div className="workCaption" aria-live="polite">
-        {title}
+        {title}{concept && <span className="conceptLabel"> · Interface concept</span>}
         <span className="sr-only"> · Image {slide+1} of {count}</span>
       </div>
       {count > 1 && <div className="workDots">

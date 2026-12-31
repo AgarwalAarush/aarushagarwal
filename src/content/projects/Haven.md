@@ -7,6 +7,8 @@ description: "**1st Place in YC, Fetch.AI Tracks and Best Startup Award at CalHa
 github: "https://github.com/scrappydevs/haven"
 demo: "https://www.youtube.com/watch?v=sxdgpbTRsMs"
 devpost: "https://devpost.com/software/haven-536r1q"
+visual: "/generated/portfolio/haven.webp"
+conceptAlt: "3D ward map with room 302 selected beside a patient handoff and a heart rate trace"
 image: "/images/haven/haven.png"
 images:
   - "/images/haven/haven.png"
@@ -15,7 +17,7 @@ ranking: 4
 homepage:
   award: "1st Place, YC + Fetch.AI · Best Startup · CalHacks 12.0"
   competitionScale: "Among 2,000+ participants"
-  cardImage: "/generated/homepage/haven-card.png"
+  cardImage: "/generated/portfolio/haven-preview.webp"
   cardImages:
     - "/images/haven/tech-stack.png"
     - "/images/haven/haven.png"

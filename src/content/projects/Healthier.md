@@ -7,6 +7,8 @@ description: "**2nd Place in Healthcare at NexHacks** An AI-powered care layer t
 github: "https://github.com/scrappydevs/healthier"
 demo: "https://www.youtube.com/watch?v=taJw4XDSlKU"
 devpost: "https://devpost.com/software/healthier-w0baus"
+visual: "/generated/portfolio/healthier.webp"
+conceptAlt: "Morning voice check-in beside a garden, with a daily plan and a recorded journal entry"
 image: "/images/healthier/healthier.png"
 images:
   - "/images/healthier/healthier.png"
@@ -15,7 +17,7 @@ ranking: 3
 homepage:
   award: "2nd Place, Healthcare · NexHacks"
   competitionScale: "Among 1,500+ hackers"
-  cardImage: "/generated/homepage/healthier-card.png"
+  cardImage: "/generated/portfolio/healthier-preview.webp"
   cardImages:
     - "/images/healthier/tech-stack.jpeg"
     - "/images/healthier/healthier.png"
