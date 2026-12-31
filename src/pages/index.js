@@ -142,7 +142,7 @@ export default function Home({ projects }) {
         <p>
           At <a className="org" href="https://www.shopify.com/"><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</a>,
           I trained and deployed a model that rewrites 500 million search queries a day.
-          I also contribute to <a href="https://github.com/sgl-project/sglang">SGLang</a> and <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a>.
+          I also contribute to <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>.
         </p>
         <p>
           I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>.

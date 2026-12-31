@@ -1,28 +1,27 @@
 ---
-title: FlashInfer
+title: FlashInfer & SGLang
 category: research
 ranking: 4
-subtitle: GPU kernel caching and memory safety
-description: I built a persistent kernel cache that cut first-call time from 330 ms to 40 ms on a Blackwell workload.
-headline: Keeping compiled GPU kernels across restarts
+subtitle: GPU inference kernels
+description: In FlashInfer, I cut first-call latency from 330 ms to 40 ms on Blackwell and fixed a GPU memory corruption bug in Gated DeltaNet.
+headline: Reusing compiled kernels in FlashInfer
 visual: cache
-github: https://github.com/flashinfer-ai/flashinfer/pulls?q=is%3Apr+author%3AAgarwalAarush
+flashinfer: https://github.com/flashinfer-ai/flashinfer/pulls?q=is%3Apr+author%3AAgarwalAarush
+sglang: https://github.com/sgl-project/sglang/pulls?q=is%3Apr+author%3AAgarwalAarush
 ---
 
-### Starting over
+On a Blackwell GPU, the first call to FlashInfer’s MXFP8 matrix multiplication kernel took **330 ms**. Restart the process and you paid the same cost again, even if the code and hardware were identical.
 
-A new process could spend hundreds of milliseconds compiling a GPU kernel that the previous process had just used. For FlashInfer’s MXFP8 matrix multiplication runners, the compiled result lived only as long as the process.
-
-I added a disk cache for CuTe DSL kernels. If the next process has a compatible kernel on disk, it can load it directly.
+I built a persistent cache for compiled CuTe DSL kernels. Loading the kernel from disk brought that first call down to **40 ms** on the warp split-K workload. Across my warm GEMM benchmarks, the cache also cut autotuning time by **45%**.
 
 ### Knowing when to recompile
 
 A cache hit is useful only if the compiled code is still correct for this GPU. I made the keys architecture-specific and added source-based invalidation. A source change or an incompatible cached kernel sends the runner back through compilation.
 
-On a Blackwell warp split-K workload, the first call went from **330 ms to 40 ms**. Across my warm GEMM autotuning tests, persistent caching cut tuning time by **45%**.
+### When GPU IDs skip a number
 
-### A separate memory bug
+I traced a memory corruption bug in FlashInfer’s Gated DeltaNet prefill to the way it allocated GPU workspace. The kernel reserved one slot per streaming multiprocessor and used each multiprocessor’s hardware ID as an index.
 
-I also investigated memory corruption in Gated DeltaNet prefill under CUDA MPS. The number of streaming multiprocessors available to a process did not reliably bound their hardware identifiers. Using the count alone to size a workspace could put a write outside the allocation.
+Under CUDA MPS, those IDs can have gaps. A process with access to four multiprocessors, for example, might see an ID greater than three. Writing to that slot would run past the end of a four-slot allocation.
 
 I built a cached device probe to size that workspace from the hardware ID bounds while preserving CUDA Graph capture compatibility.

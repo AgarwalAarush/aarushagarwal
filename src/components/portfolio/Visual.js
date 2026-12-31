@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 const charts = {
   latency: ['Query rewriting','Median latency','Baseline',100,'Optimized',77,'Relative to baseline'],
   cache: ['First call','Blackwell · MXFP8','Compile',330,'From disk',40,'Milliseconds'],
-  tuning: ['FP8 GEMM','Kernel latency','Original',100,'Retuned',92.3,'Relative to baseline'],
 };
 
 function Chart({ values }) {

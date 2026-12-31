@@ -16,6 +16,7 @@ export function loadProjects() {
     const { data, content } = matter(fs.readFileSync(path.join(root,file), 'utf8'));
     if (data.ignore) return [];
     const links = [
+      ['FlashInfer PRs',data.flashinfer], ['SGLang PRs',data.sglang],
       ['Paper',data.paper], ['Demo',data.demo], ['Code',data.github], ['Devpost',data.devpost],
       [id === 'DynamicMoE' ? 'Lab' : 'Website',data.website], ['Deck',data.deck],
     ].filter(([,href]) => href && /^https?:/.test(href));
