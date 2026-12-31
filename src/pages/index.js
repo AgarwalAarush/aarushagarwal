@@ -168,7 +168,6 @@ export default function Home({ projects }) {
       </section>
       <footer>
         <a href="mailto:aarusha@andrew.cmu.edu">aarusha@andrew.cmu.edu</a>
-        <a href="https://www.instagram.com/aarush_agarwal_43/">Instagram</a>
         <Link href="/notes" prefetch={false}>Notes</Link>
       </footer>
     </main>
