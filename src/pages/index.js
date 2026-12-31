@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -85,7 +85,7 @@ function Entry({ work, expanded, toggle }) {
         <div>
           <div className="workDetail">
             <WorkLink id={id} expanded={expanded} origin={'media-'+id} className="workThumb" aria-label={'Read '+title}>
-              <Visual src={preview} title={title} preview />
+              <Visual src={preview} title={title} preview active={open} />
             </WorkLink>
             <div>
               <p>{summary}</p>
@@ -102,7 +102,17 @@ function Entry({ work, expanded, toggle }) {
 }
 
 export default function Home({ projects }) {
-  const [expanded, toggle] = useState(useRestoreWork());
+  const restored = useRestoreWork();
+  const [expanded, toggle] = useState(restored);
+  useEffect(() => {
+    function revealHash() {
+      const match = projects.find(work => '#work-' + work.id === window.location.hash);
+      if (match) toggle(match.id);
+    }
+    if (restored === undefined) revealHash();
+    window.addEventListener('hashchange', revealHash);
+    return () => window.removeEventListener('hashchange', revealHash);
+  }, [projects, restored]);
   return (
     <main className="profile">
       <Head>

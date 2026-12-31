@@ -21,7 +21,7 @@ export function loadProjects() {
     ].filter(([,href]) => href && /^https?:/.test(href));
     const artwork = id === 'FastGraph' ? ['cover', ...fastGraph] : [
       ...(data.visual ? [data.visual] : []),
-      ...(data.homepage?.cardImages ?? []), ...(data.images ?? []), data.image,
+      data.image, ...(data.images ?? []), ...(data.homepage?.cardImages ?? []),
     ];
     const gallery = [...new Set(artwork.filter(Boolean))].map(item =>
       item.startsWith('/') ? getAssetUrl(item) : item);
