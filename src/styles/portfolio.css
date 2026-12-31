@@ -95,3 +95,29 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
 @media(prefers-reduced-motion:no-preference) {
   .portfolio { transition: background-color .4s ease, color .4s ease }
 }
+
+/* Both gallery and inline previews size the artwork by its own width. */
+.paperCover,.plot {
+  container-type:inline-size;
+  width:100%;
+  aspect-ratio:16/9;
+  display:flex;
+  color:#383934;
+  background:#fffef9;
+  letter-spacing:normal;
+}
+.paperCover { align-items:center;justify-content:space-between;padding:3% 4% 3% 7% }
+.paperCover > div { width:45% }
+.portfolio .paperCover strong { display:block;color:#231f1c;font-size:8.3cqw;line-height:1.12;letter-spacing:-.055em }
+.paperCover span { display:block;color:#6d635b;font-size:3.2cqw;line-height:1.34;max-width:35cqw;margin-top:2cqw;letter-spacing:-.02em }
+.paperCover img { width:55%;height:auto;mix-blend-mode:multiply }
+.plot { flex-direction:column;justify-content:center;padding:0 9%;background:#f4f7f9 }
+.portfolio .plot strong { font-size:6cqw;color:#263849;line-height:1.15;letter-spacing:-.035em }
+.plot small { font-size:3.25cqw;color:#54616d;line-height:1.4;margin-top:1.5cqw }
+.plot small:first-of-type { margin-bottom:5cqw }
+.plotRow { display:grid;grid-template-columns:24% 1fr 20%;gap:2%;align-items:center;font-size:3.35cqw;line-height:2.5 }
+.plotRow i { display:block;background:#a2b2c1;height:3.6cqw;border-radius:.7cqw }
+.plotRow + .plotRow i { background:#235a91 }
+.portfolio .plotRow b { color:#303a43;text-align:right;font-variant-numeric:tabular-nums }
+.routing svg { width:100%;margin:3cqw 0 0 }
+.routing small:first-of-type { margin-bottom:0 }
