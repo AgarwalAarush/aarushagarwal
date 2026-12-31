@@ -239,3 +239,18 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
   .caseStudy h1 { font-size:27px }
   .workDots button { width:24px;height:36px }
 }
+
+.notesTop { display:flex;align-items:center;justify-content:space-between;margin-bottom:48px;font-size:14px }
+.notes h1 { margin-bottom:32px }
+.notes .noteIndex { list-style:none;padding:0 }
+.notes .noteIndex li { margin-bottom:27px }
+.noteIndex p,.noteContents { font-size:15px;color:var(--soft);margin:4px 0 28px }
+.noteContents summary { cursor:pointer }
+.noteContents nav { font-family:inherit;letter-spacing:inherit }
+.noteContents nav ul { padding:0;list-style:none;margin-top:16px }
+.noteContents nav li { margin-bottom:8px }
+.notes .katex-display { overflow:auto;padding:4px 0 }
+.notesLogin { display:flex;flex-direction:column;gap:12px;max-width:360px;font-size:15px }
+.notesLogin input { border-radius:9px;background:var(--surface);border:1px solid var(--rule);padding:9px 12px }
+.notesLogin button { padding:9px 18px;border-radius:22px;color:var(--paper);background:var(--ink);align-self:start }
+.notesLogin button:disabled { opacity:.6 }
