@@ -1,0 +1,70 @@
+@font-face {
+  font-family: Geist;
+  src: url('/fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+html { font-family: Inter, sans-serif; }
+html:has(.portfolio) { scroll-behavior: auto; scrollbar-gutter: stable; }
+html:has(.portfolio)::-webkit-scrollbar-track { background: transparent; }
+html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
+.portfolio {
+  --paper: #fafafa;
+  --surface: #fff;
+  --fill: #f0f0f0;
+  --ink: #141414;
+  --copy: #575757;
+  --soft: #6e6e6e;
+  --rule: #14141421;
+  --ease: cubic-bezier(.23,1,.32,1);
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--copy);
+  font: 400 15px/1.65 Geist, sans-serif;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.dark .portfolio {
+  --paper: #0f0f0f;
+  --surface: #181818;
+  --fill: #232323;
+  --ink: #ededed;
+  --copy: #c2c2c2;
+  --soft: #a0a0a0;
+  --rule: #ffffff29;
+}
+.portfolio :is(h1,h2,h3,h4,strong,b) { color: var(--ink); font-weight: 500; }
+.portfolio a {
+  color: var(--ink);
+  text-decoration: underline var(--rule) 1px;
+  text-underline-offset: .2em;
+  transition: text-decoration-color .17s ease, color .17s ease;
+}
+.portfolio a:hover { text-decoration-color: currentColor; }
+.portfolio :is(button,a) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.portfolio button { letter-spacing: inherit; }
+.portfolio :focus-visible { outline: 2px solid #4181d8; outline-offset: 4px; border-radius: 4px; }
+.portfolio button:active { transform: scale(.95); }
+.portfolio :is(button, a) svg { flex-shrink: 0; }
+.portfolio .round {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--fill);
+  transition: background .16s, transform .2s var(--ease);
+}
+@media (hover: hover) {
+  .portfolio .round:hover { background: color-mix(in srgb,var(--ink) 11%,var(--paper)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio *, .portfolio *::before, .portfolio *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
