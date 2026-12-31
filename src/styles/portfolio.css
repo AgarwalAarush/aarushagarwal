@@ -223,8 +223,10 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
 .caseStudy :is(td,th) { border-bottom:1px solid var(--rule);padding:11px 6px }
 .caseStudy th { font-weight:500;color:var(--ink) }
 .tableScroll { overflow:auto;margin:24px 0 }
-.interactiveFigure { margin:32px max(-86px,calc((100% - 100vw + 48px)/2)) }
-.interactiveFigure iframe { width:100%;border-radius:12px;border:1px solid var(--rule);background:white }
+.interactiveFigure { margin:32px 0;max-width:100% }
+.interactiveFigure iframe { display:block;box-sizing:border-box;width:100%;border-radius:12px;border:1px solid var(--rule);background:white }
+.interactiveFigure iframe[src="/api/circuit-diagram"] { height:auto;aspect-ratio:1.33;min-height:300px }
+.interactiveFigure iframe[src="/api/software-diagram"] { height:auto;aspect-ratio:1.8 }
 .interactiveFigure figcaption { text-align:center;margin-top:10px }
 .workReturn { display:inline-block;margin-top:52px;font-size:14px }
 @media(max-width:700px) {
