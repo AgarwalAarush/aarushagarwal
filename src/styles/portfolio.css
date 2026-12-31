@@ -68,3 +68,19 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
 @media (prefers-reduced-motion: reduce) {
   .portfolio *, .portfolio *::before, .portfolio *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.selectionLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+}
+.selectionLayer i { position: absolute; background: #e6e6e6; border-radius: 6px; }
+.dark .selectionLayer { mix-blend-mode: screen; }
+.dark .selectionLayer i { background: #2b2b2b; }
+@media (forced-colors: none) {
+  .customSelection ::selection { background: transparent; color: inherit; }
+}
+@media (forced-colors: active) { .selectionLayer { display: none; } }
