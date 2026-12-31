@@ -2,14 +2,13 @@
 title: "Haven"
 description: "**1st Place in YC, Fetch.AI Tracks and Best Startup Award at CalHacks 12.0** A multi-agent hospital intelligence platform that coordinates autonomous AI agents for patient monitoring and clinical decision support."
 github: "https://github.com/scrappydevs/haven"
-demo: ""
+demo: "https://www.youtube.com/watch?v=sxdgpbTRsMs"
 devpost: "https://devpost.com/software/haven-536r1q"
 image: "/images/haven/haven.png"
 images:
   - "/images/haven/haven.png"
   - "/images/haven/tech-stack.png"
-# icon: "/images/haven-icon.png"
-ranking: 4
+# ranking: 4
 homepage:
   award: "1st Place, YC + Fetch.AI · Best Startup · CalHacks 12.0"
   competitionScale: "Among 2,000+ participants"

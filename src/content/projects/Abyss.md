@@ -2,9 +2,7 @@
 title: "Abyss"
 description: "A voice-first AI assistant that lives on your iPhone, learns you over time through a context graph, and reaches deeper tools through a permissioned macOS bridge — built for the way people actually work."
 ranking: 6
-demo: "https://www.youtube.com/watch?v=DEMO_LINK"
 website: "https://abyss.app"
-deck: "https://www.figma.com/deck/DECK_LINK"
 devpost: "https://devpost.com/software/abyss-suckfx"
 image: "/images/abyss/abyss-architecture.png"
 images:
@@ -80,5 +78,3 @@ The vision is an assistant that fits in your pocket, earns your trust, and gets 
 ### Links
 
 - **Website**: [abyss.app](https://abyss.app)
-- **Video Demo**: [YouTube](https://www.youtube.com/watch?v=DEMO_LINK)
-- **Deck**: [Figma](https://www.figma.com/deck/DECK_LINK)

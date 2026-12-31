@@ -1,5 +1,6 @@
 ---
 title: "ProVision"
+github: "https://github.com/scrappydevs/ProVision"
 description: "AI Moneyball for Table Tennis. Transforms match film and tournament footage captured by 2D camera into actionable insights backed by tracked ball trajectories, 3D biomechanics, and Moneyball-grade analytics in minutes."
 ranking: 2
 homepage:
