@@ -1,4 +1,4 @@
-// Short interaction cues inspired by kadir.design. Times are in milliseconds.
+// Web Audio cues matched to kadir.design's active sound mapping. Times in ms.
 let engine;
 function createEngine() {
   const Audio = window.AudioContext || window.webkitAudioContext;
@@ -21,23 +21,36 @@ function createEngine() {
   return { ctx, input, noise };
 }
 
-export function playCue(cue) {
+// Let a first gesture anywhere on the page unlock subsequent mouse rollovers.
+export function unlockAudio() {
   if (typeof window === 'undefined') return;
-  if (cue === 'hover' && engine?.ctx.state !== 'running') return;
   try {
     engine ??= createEngine();
-    if (!engine) return;
+    const ctx = engine?.ctx;
+    if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
+  } catch {
+    // Sound is optional in browsers that restrict playback.
+  }
+}
+
+export function playCue(cue) {
+  if (cue === 'hover') {
+    if (engine?.ctx.state !== 'running') return;
+  } else if (engine?.ctx.state !== 'running') {
+    unlockAudio();
+  }
+  if (!engine) return;
+  try {
     const { ctx, input, noise } = engine;
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     renderCue(ctx, input, noise, cue);
   } catch {
-    // Navigation must also work in a document where audio output is blocked.
+    // A failed cue must never interrupt navigation.
   }
 }
 
 export function renderCue(ctx, input, noise, cue) {
   const now = ctx.currentTime;
-  function tone(from, to, ms, peak, { delay=0, attack=3, glide=ms, direct=false, soft=false, type='sine' }={}) {
+  function tone(from, to, ms, peak, { delay=0, attack=3, glide=ms, direct=false, type='sine' }={}) {
     const t = now + delay/1000;
     const end = t + ms/1000;
     const osc = ctx.createOscillator();
@@ -46,22 +59,15 @@ export function renderCue(ctx, input, noise, cue) {
     osc.frequency.setValueAtTime(from, t);
     osc.frequency.exponentialRampToValueAtTime(to, t+glide/1000);
     gain.gain.setValueAtTime(.0001,t);
-    if (soft) {
-      gain.gain.linearRampToValueAtTime(peak,t+attack/1000);
-      gain.gain.exponentialRampToValueAtTime(peak*.4,t+(end-t)*.26);
-    } else {
-      gain.gain.exponentialRampToValueAtTime(peak,t+attack/1000);
-    }
+    gain.gain.exponentialRampToValueAtTime(peak,t+attack/1000);
     gain.gain.exponentialRampToValueAtTime(.0001,end);
     osc.connect(gain).connect(direct ? ctx.destination : input);
     osc.start(t);
     osc.stop(end+.01);
   }
   const bell = { direct:true, attack:4 };
-  if (cue === 'article') {
-    // Keep the initial tap short and let the low note decay gently.
-    tone(178,148,340,.096,{ direct:true, soft:true, attack:14, glide:62 });
-  } else if (cue === 'open' || cue === 'close') {
+  // Project opens and closes use the same pair as sound on and off.
+  if (cue === 'open' || cue === 'close') {
     const [a,b] = cue === 'open' ? [660,990] : [990,660];
     tone(a,a,70,.112,bell);
     tone(b,b,90,.112,{ ...bell,delay:70 });

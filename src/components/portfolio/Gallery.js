@@ -58,12 +58,11 @@ export default function Gallery({ project }) {
           area.current.getBoundingClientRect().bottom < 80 ||
           event.target.closest('input,textarea,video,pre,[contenteditable]')) return;
       event.preventDefault();
-      play('glass');
       setSlide(i => (i + count + (event.key === 'ArrowLeft' ? -1 : 1)) % count);
     }
     window.addEventListener('keydown',keys);
     return () => window.removeEventListener('keydown',keys);
-  }, [count,play]);
+  }, [count]);
 
   function swipe(event) {
     const origin = start.current;
@@ -86,8 +85,8 @@ export default function Gallery({ project }) {
           <Visual src={gallery[slide]} title={concept || title+' · '+(slide+1)+' of '+count} />
         </div>
         {count > 1 && <>
-          <button aria-label="Previous image" data-cue="glass" className="round previous" onClick={() => step(-1)}><ChevronLeft size={17}/></button>
-          <button aria-label="Next image" data-cue="glass" className="round next" onClick={() => step(1)}><ChevronRight size={17}/></button>
+          <button aria-label="Previous image" data-silent="" className="round previous" onClick={() => step(-1)}><ChevronLeft size={17}/></button>
+          <button aria-label="Next image" data-silent="" className="round next" onClick={() => step(1)}><ChevronRight size={17}/></button>
         </>}
       </div>
       <div className="workCaption" aria-live="polite">

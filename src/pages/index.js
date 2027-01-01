@@ -74,7 +74,7 @@ function Entry({ work, expanded, toggle }) {
     onClick: () => toggle(open ? null : id),
     'aria-expanded': open,
     'aria-controls': target,
-    'data-cue': open ? 'close' : notebook ? 'article' : 'open',
+    'data-cue': open ? 'close' : 'open',
   };
 
   return (

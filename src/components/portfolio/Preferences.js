@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Moon, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { playCue } from '../../lib/interfaceSounds.mjs';
+import { playCue, unlockAudio } from '../../lib/interfaceSounds.mjs';
 
 const AudioPreference = createContext(null);
 const key = 'portfolio:sound';
@@ -21,22 +21,26 @@ export function Preferences({ children }) {
     function activationCue(target) {
       if (target.dataset.cue !== undefined) return target.dataset.cue;
       if (!target.matches('a')) return '';
-      return target.closest('.notebook') ? 'article' : 'link';
+      return target.closest('.notebook') ? 'open' : 'link';
     }
     function over(event) {
       if (event.pointerType !== 'mouse') return;
       const target = audibleTarget(event);
       if (!target || target.contains(event.relatedTarget) || performance.now()-last < 60) return;
-      // Let the low opening sound stand alone, even on a quick mouse click.
-      if (activationCue(target) === 'article') return;
+      // One quiet tick per text link or disclosure, never on nested icons or gallery controls.
+      if (!target.matches('.preferences button, .workLine button, .workTitle, nav a, p a, .sourceLinks a, .caseStudy li a')) return;
       last = performance.now();
       playCue('hover');
     }
     function activate(event) {
       const target = audibleTarget(event);
-      if (!target || target.disabled || event.metaKey || event.ctrlKey) return;
+      if (!target || target.disabled || event.metaKey || event.ctrlKey) {
+        unlockAudio();
+        return;
+      }
       const cue = activationCue(target);
       if (cue) playCue(cue);
+      else unlockAudio();
     }
     let pressed;
     function press(event) {
@@ -47,7 +51,7 @@ export function Preferences({ children }) {
       if (!pressed || event.detail === 0) activate(event);
       pressed = false;
     }
-    const events = { pointerover: over, pointerdown: press, click };
+    const events = { pointerover: over, pointerdown: press, click, keydown: unlockAudio, touchend: unlockAudio };
     for (const [name, listener] of Object.entries(events)) document.addEventListener(name,listener,true);
     return () => {
       for (const [name, listener] of Object.entries(events)) document.removeEventListener(name,listener,true);

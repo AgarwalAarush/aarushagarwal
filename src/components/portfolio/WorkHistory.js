@@ -26,7 +26,7 @@ export function WorkLink({ id, origin, expanded, children, ...props }) {
   const trail = useWorkHistory();
   const base = useWorkBase();
   return (
-    <Link {...props} id={origin} href={base+'/projects/'+id} data-cue={base === '/notebook' ? 'article' : 'open'}
+    <Link {...props} id={origin} href={base+'/projects/'+id} data-cue="open"
       onClick={event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         trail.current = { id, origin, expanded, scroll: window.scrollY, pointer: event.detail > 0 };
