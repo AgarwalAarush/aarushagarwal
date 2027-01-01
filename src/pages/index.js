@@ -129,12 +129,12 @@ export default function Home({ projects }) {
           <Controls />
         </div>
         <h1>Aarush Agarwal</h1>
-        <p>ML systems &amp; research</p>
+        <p>ML Systems &amp; Research</p>
         <nav aria-label="Contact and profiles">
-          <a href="mailto:aarusha@andrew.cmu.edu">Email</a>
-          <a href={personStructuredData.sameAs[0]}>GitHub</a>
+          <a href="/documents/Resume%20-%20Aarush%20Agarwal.pdf">Resume</a>
           <a href={personStructuredData.sameAs[1]}>LinkedIn</a>
-          <a href="/documents/Resume%20-%20Aarush%20Agarwal.pdf">Résumé</a>
+          <a href={personStructuredData.sameAs[0]}>GitHub</a>
+          <a href="mailto:aarusha@andrew.cmu.edu">Email</a>
         </nav>
       </header>
       <div className="bio">
