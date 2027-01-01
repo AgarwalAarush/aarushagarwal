@@ -21,24 +21,45 @@ function createEngine() {
   return { ctx, input, noise };
 }
 
-// Let a first gesture anywhere on the page unlock subsequent mouse rollovers.
+let pendingHover = false;
+// A real gesture supersedes any hover waiting for autoplay permission.
 export function unlockAudio() {
+  pendingHover = false;
   if (typeof window === 'undefined') return;
   try {
     engine ??= createEngine();
     const ctx = engine?.ctx;
-    if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
+    if (ctx?.state === 'suspended' || ctx?.state === 'interrupted') {
+      return ctx.resume().catch(() => {});
+    }
   } catch {
     // Sound is optional in browsers that restrict playback.
   }
 }
 
 export function playCue(cue) {
-  if (cue === 'hover') {
-    if (engine?.ctx.state !== 'running') return;
-  } else if (engine?.ctx.state !== 'running') {
-    unlockAudio();
+  pendingHover = false;
+  // Try autoplay once. Never queue hovers behind a blocked AudioContext.
+  if (cue === 'hover' && !engine) {
+    const started = performance.now();
+    const pending = unlockAudio();
+    if (pending && engine?.ctx.state !== 'running') {
+      pendingHover = true;
+      pending.then(() => {
+        if (pendingHover && performance.now() - started < 60 && engine.ctx.state === 'running') {
+          emit('hover');
+        }
+        pendingHover = false;
+      });
+      return;
+    }
   }
+  if (cue === 'hover' && engine?.ctx.state !== 'running') return;
+  if (engine?.ctx.state !== 'running') unlockAudio();
+  emit(cue);
+}
+
+function emit(cue) {
   if (!engine) return;
   try {
     const { ctx, input, noise } = engine;
