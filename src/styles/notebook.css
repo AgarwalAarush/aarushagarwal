@@ -223,6 +223,7 @@
 .plateArt { position:absolute;inset:0;background-color:var(--paper) }
 .plateArt[aria-hidden=true] { visibility:hidden; pointer-events:none }
 .plateArt img { width:100%;height:auto;mix-blend-mode:multiply;user-select:none }
+.plateArt .dayArt { filter:brightness(1.024) }
 .plateArt .nightArt, .dark .plateArt .dayArt { display:none }
 .dark .plateArt img { mix-blend-mode:screen }
 .dark .plateArt .nightArt { display:block }

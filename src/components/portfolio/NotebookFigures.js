@@ -13,7 +13,7 @@ const plates = [
     id: 'AutoReflex', src: '/generated/notebook/autoreflex-study.webp',
     night: '/generated/notebook/autoreflex-night.webp',
     name: 'The AutoReflex setup',
-    alt: 'A camera rests on a cardboard box beside a servo-guided glove. A second box holds the Jetson, Raspberry Pi, breadboard and a solenoid that clicks a separate mouse.',
+    alt: 'A global shutter camera on a cardboard box connects to a Jetson in a second box. A servo guides one mouse while a Raspberry Pi, breadboard and solenoid control clicks on another.',
   },
   {
     id: 'FlashInfer', src: '/generated/notebook/accelerator-study.webp',
