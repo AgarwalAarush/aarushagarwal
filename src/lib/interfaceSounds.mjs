@@ -60,7 +60,7 @@ export function renderCue(ctx, input, noise, cue) {
   const bell = { direct:true, attack:4 };
   if (cue === 'article') {
     // Keep the initial tap short and let the low note decay gently.
-    tone(178,148,340,.104,{ direct:true, soft:true, attack:14, glide:62 });
+    tone(178,148,340,.096,{ direct:true, soft:true, attack:14, glide:62 });
   } else if (cue === 'open' || cue === 'close') {
     const [a,b] = cue === 'open' ? [660,990] : [990,660];
     tone(a,a,70,.112,bell);
