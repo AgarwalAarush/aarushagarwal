@@ -74,7 +74,7 @@ function Entry({ work, expanded, toggle }) {
     onClick: () => toggle(open ? null : id),
     'aria-expanded': open,
     'aria-controls': target,
-    'data-cue': open ? 'close' : 'open',
+    'data-cue': open ? 'close' : notebook ? 'article' : 'open',
   };
 
   return (
@@ -124,7 +124,7 @@ function Entry({ work, expanded, toggle }) {
 
 export default function Home({ projects }) {
   const notebook = useWorkBase() === '/notebook';
-  const Shopify = notebook ? 'span' : 'a';
+  const Organization = notebook ? 'span' : 'a';
   const headings = notebook
     ? { research: 'Experience', projects: 'Hackathons' }
     : { research: 'Selected work', projects: 'Built with friends' };
@@ -169,11 +169,11 @@ export default function Home({ projects }) {
       </header>
       <div className="bio">
         <p>
-          I study AI at <a href="https://www.cs.cmu.edu/">Carnegie Mellon</a>. In the <a href="https://www.cs.cmu.edu/~cxcscmu/">CXC group</a>,
+          I study AI at <Organization className={notebook ? 'org' : undefined} href={notebook ? undefined : 'https://www.cs.cmu.edu/'}>Carnegie Mellon</Organization>. In the <a href="https://www.cs.cmu.edu/~cxcscmu/">CXC group</a>,
           I research how language models can acquire new knowledge without forgetting what they already know.
         </p>
         <p>
-          Previously, at <Shopify className="org" href={notebook ? undefined : 'https://www.shopify.com/'}><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</Shopify>,
+          Previously, at <Organization className="org" href={notebook ? undefined : 'https://www.shopify.com/'}><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</Organization>,
           I trained and deployed a language model that rewrites 500 million search queries a day.
           I also contribute to <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>, making LLM inference faster.
         </p>

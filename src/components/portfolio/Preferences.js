@@ -18,17 +18,24 @@ export function Preferences({ children }) {
       const target = event.target.closest?.('.portfolio a, .portfolio button');
       return target?.closest('[data-silent]') ? null : target;
     }
+    function activationCue(target) {
+      if (target.dataset.cue !== undefined) return target.dataset.cue;
+      if (!target.matches('a')) return '';
+      return target.closest('.notebook') ? 'article' : 'link';
+    }
     function over(event) {
       if (event.pointerType !== 'mouse') return;
       const target = audibleTarget(event);
       if (!target || target.contains(event.relatedTarget) || performance.now()-last < 60) return;
+      // Let the low opening sound stand alone, even on a quick mouse click.
+      if (activationCue(target) === 'article') return;
       last = performance.now();
       playCue('hover');
     }
     function activate(event) {
       const target = audibleTarget(event);
       if (!target || target.disabled || event.metaKey || event.ctrlKey) return;
-      const cue = target.dataset.cue ?? (target.matches('a') ? 'link' : '');
+      const cue = activationCue(target);
       if (cue) playCue(cue);
     }
     let pressed;
