@@ -57,7 +57,8 @@
   column-gap:clamp(44px,6.1vw,88px);
   padding:clamp(56px,8vh,104px) 5% 104px;
   box-sizing:content-box;
-  width:min(90%,1112px);
+  width:90%;
+  max-width:1112px;
   font-size:16px;
   line-height:1.68;
 }
