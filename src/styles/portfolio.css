@@ -50,6 +50,9 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
 .portfolio :is(button,a) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .portfolio button { letter-spacing: inherit; }
 .portfolio :focus-visible { outline: 2px solid #4181d8; outline-offset: 4px; border-radius: 4px; }
+@media (forced-colors: none) {
+  .portfolio a[data-pointer-return]:focus-visible { outline: none; }
+}
 .portfolio button:active { transform: scale(.95); }
 .portfolio :is(button, a) svg { flex-shrink: 0; }
 .portfolio .round {

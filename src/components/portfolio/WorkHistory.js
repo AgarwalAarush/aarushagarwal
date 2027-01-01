@@ -29,7 +29,7 @@ export function WorkLink({ id, origin, expanded, children, ...props }) {
     <Link {...props} id={origin} href={base+'/projects/'+id} data-cue="open"
       onClick={event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        trail.current = { id, origin, expanded, scroll: window.scrollY };
+        trail.current = { id, origin, expanded, scroll: window.scrollY, pointer: event.detail > 0 };
       }}>
       {children}
     </Link>
@@ -44,7 +44,15 @@ export function useRestoreWork() {
     trail.current = null;
     const frame = requestAnimationFrame(() => {
       window.scrollTo(0,previous.scroll);
-      document.getElementById(previous.origin)?.focus({ preventScroll: true });
+      const target = document.getElementById(previous.origin);
+      if (!target) return;
+      // Escape switches the browser to keyboard modality even for a mouse-opened
+      // project. Keep the tab position without drawing a ring on that return.
+      if (previous.pointer) {
+        target.dataset.pointerReturn = '';
+        target.addEventListener('blur', () => delete target.dataset.pointerReturn, { once: true });
+      }
+      target.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [previous,trail]);
