@@ -8,7 +8,7 @@ github: "https://github.com/scrappydevs/healthier"
 demo: "https://www.youtube.com/watch?v=taJw4XDSlKU"
 devpost: "https://devpost.com/software/healthier-w0baus"
 visual: "/generated/portfolio/healthier.webp"
-conceptAlt: "Morning voice check-in beside a garden, with a daily plan and a recorded journal entry"
+conceptAlt: "Healthier voice check-in framed by six hand-drawn objects from a morning routine"
 image: "/images/healthier/healthier.png"
 images:
   - "/images/healthier/healthier.png"
