@@ -1,6 +1,7 @@
 ---
 notebook:
   subtitle: Physical aim assist
+  summary: A wrist servo guided the mouse, and a separate solenoid handled clicks. We got the delay from camera to motor below 30 ms.
 subtitle: "Aimlabs controller"
 summary: "Our physical controller went from an on-screen cue to a motor response in under 30 ms."
 headline: "From screen to servo in under 30 milliseconds"

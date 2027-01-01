@@ -10,14 +10,14 @@ const plates = [
     alt: 'A watercolor of the CMS detector with particle tracks radiating from the beam pipe',
   },
   {
-    id: 'AutoReflex', src: '/generated/notebook/autoreflex.webp',
-    name: 'The AutoReflex wrist rig',
-    alt: 'A gloved hand on a mouse, a blue servo mount strapped to the wrist and an exploded view of the mechanism',
+    id: 'AutoReflex', src: '/generated/notebook/autoreflex-system.webp',
+    name: 'The AutoReflex setup',
+    alt: 'A camera, Jetson Orin Nano and Raspberry Pi above a wrist servo that guides one mouse and a separate solenoid that clicks a second mouse',
   },
   {
-    id: 'FlashInfer', src: '/generated/notebook/gpu-rack.webp',
-    name: 'A liquid-cooled GPU rack',
-    alt: 'An engineer inspecting a pulled-out compute tray with copper cooling plates in an AI server rack',
+    id: 'FlashInfer', src: '/generated/notebook/ai-accelerator.webp',
+    name: 'Inside an AI accelerator',
+    alt: 'A GPU package with two compute dies, an exploded stack of high-bandwidth memory and orange traces forming a neural network',
   },
 ];
 
