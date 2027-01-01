@@ -1,6 +1,6 @@
 ---
-subtitle: "Live feedback on exercise form"
-summary: "We turned phone video into movement feedback for physical therapy exercises. First place at HackCMU."
+subtitle: "Exercise form feedback"
+summary: "We turned phone video into live movement feedback for physical therapy exercises."
 headline: "Following an exercise with a phone camera"
 title: "Medicly"
 description: "**1st Place at HackCMU** AI-powered physical therapy platform that uses real-time pose detection and LLM-driven form feedback to make rehabilitation measurable — giving patients live corrections and clinicians observable recovery data beyond the clinic."
@@ -12,6 +12,7 @@ images:
 icon: "/images/medicly/medicly-icon.png"
 ranking: 8
 homepage:
+  result: "1st at HackCMU"
   award: "1st Place · HackCMU"
 technologies:
   - MediaPipe

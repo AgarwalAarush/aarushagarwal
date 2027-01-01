@@ -1,6 +1,6 @@
 ---
-subtitle: "A shared whiteboard with an AI tutor"
-summary: "Our tutor follows the student’s work and draws explanations as they go. First place at CMU’s Claude Builder Hackathon."
+subtitle: "AI whiteboard tutor"
+summary: "Our tutor follows a student’s work on a shared whiteboard and draws explanations as they go."
 headline: "A tutor that sees the whole whiteboard"
 title: "Mimir"
 description: "**1st Place at CMU Claude Builder Hackathon** An AI tutoring workspace that promotes deep understanding through full-context reasoning, live guidance, and generative visualizations."
@@ -14,6 +14,7 @@ images:
 icon: "/images/mimir/mimir.png"
 ranking: 7
 homepage:
+  result: "1st at CMU Claude Builder"
   award: "1st Place · CMU Claude Builder Hackathon"
 technologies:
   - Claude

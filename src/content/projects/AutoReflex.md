@@ -1,11 +1,12 @@
 ---
-subtitle: "A physical controller for Aimlabs"
-summary: "Our prototype went from an on-screen cue to a motor response in under 30 ms. Third at Hackberry Pi."
+subtitle: "Aimlabs controller"
+summary: "Our physical controller went from an on-screen cue to a motor response in under 30 ms."
 headline: "From screen to servo in under 30 milliseconds"
 title: "AutoReflex"
 description: "**3rd Place at Hackberry Pi.** A sub-30ms hardware-in-the-loop aim assist that turns visual detections into physical corrections. A Jetson Orin Nano tracks targets at 100fps and streams coordinates over UDP to a Raspberry Pi, which drives a servo and optional TENS stimulation through a 1kHz PID controller."
 ranking: 1
 homepage:
+  result: "3rd at Hackberry Pi"
   award: "3rd Place · Hackberry Pi"
   competitionScale: "Among 250 participants"
   cardImage: "/images/autoreflex/box-demo.jpeg"

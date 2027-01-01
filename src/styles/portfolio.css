@@ -143,6 +143,14 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
 .workLine a { font-weight:500;letter-spacing:-.015em;text-decoration-color:transparent;padding:10px 0 }
 .workLine button { display:flex;flex:1;align-items:center;gap:10px;justify-content:space-between;color:var(--soft);font-size:14px;text-align:left;padding:10px 7px 10px 0;margin-right:-7px;transition:color .16s;min-height:42px }
 .workLine button:hover,.workLine button[aria-expanded=true] { color:var(--ink) }
+.workInfo { display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:0 12px }
+.workResult { font-size:13px;color:var(--soft);text-align:right;white-space:nowrap }
+@media(max-width:480px) {
+  .workInfo { flex-direction:column }
+  .workResult { font-size:12px;white-space:normal;text-align:left }
+  .workLine button:has(.workResult) { align-items:baseline }
+  .workLine button:has(.workResult) svg { align-self:center }
+}
 .workLine button svg { transition:transform .24s var(--ease) }
 .workLine button[aria-expanded=true] svg { transform:rotate(180deg) }
 .workLine button:active { transform:none }

@@ -1,6 +1,6 @@
 ---
-subtitle: "Choosing a restaurant with friends"
-summary: "We turned everyone’s preferences into a shortlist of restaurants and booked the table by phone. Third overall at HackHarvard."
+subtitle: "Group dining"
+summary: "We turned everyone’s preferences into a restaurant shortlist and booked the table by phone."
 headline: "Getting a group to agree on dinner"
 title: "Yumi"
 description: "**3rd Place at HackHarvard 2025.** Agentic social food network that builds structured taste profiles from natural language, then coordinates preferences across friend groups to surface restaurants that work for everyone — not just the loudest voice."
@@ -14,6 +14,7 @@ images:
 icon: "/images/yumi/yumi-hero.jpeg"
 ranking: 5
 homepage:
+  result: "3rd at HackHarvard"
   award: "3rd Place · HackHarvard 2025"
   competitionScale: "Among 528 participants"
 technologies:

@@ -1,6 +1,6 @@
 ---
-subtitle: "Coordinating care on a hospital ward"
-summary: "We combined voice handoffs and live alerts on a 3D ward map. Haven won the YC and Fetch.ai tracks and Best Startup at CalHacks."
+subtitle: "Hospital coordination"
+summary: "We put voice handoffs and live alerts on a 3D ward map. Haven also won the Fetch.ai track and Best Startup."
 headline: "A shared view of a hospital ward"
 title: "Haven"
 description: "**1st Place in YC, Fetch.AI Tracks and Best Startup Award at CalHacks 12.0** A multi-agent hospital intelligence platform that coordinates autonomous AI agents for patient monitoring and clinical decision support."
@@ -15,6 +15,7 @@ images:
   - "/images/haven/tech-stack.png"
 ranking: 4
 homepage:
+  result: "1st in YC track at CalHacks"
   award: "1st Place, YC + Fetch.AI · Best Startup · CalHacks 12.0"
   competitionScale: "Among 2,000+ participants"
   cardImage: "/generated/portfolio/haven-preview.webp"

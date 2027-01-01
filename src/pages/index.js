@@ -62,7 +62,7 @@ const personStructuredData = {
 };
 
 function Entry({ work, expanded, toggle }) {
-  const { id, title, preview, subtitle, summary, links } = work;
+  const { id, title, preview, subtitle, result, summary, links } = work;
   const open = expanded === id;
   const target = 'preview-'+id;
   const trigger = {
@@ -76,8 +76,11 @@ function Entry({ work, expanded, toggle }) {
     <li className="workItem" id={'work-'+id}>
       <div className="workLine">
         <WorkLink id={id} origin={'title-'+id} expanded={expanded}>{title}</WorkLink>
-        <button {...trigger} aria-label={'Preview '+title}>
-          <span>{subtitle}</span>
+        <button {...trigger} aria-label={['Preview '+title, subtitle, result].filter(Boolean).join(', ')}>
+          <span className="workInfo">
+            <span>{subtitle}</span>
+            {result && <span className="workResult">{result}</span>}
+          </span>
           <ChevronDown size={15} aria-hidden="true" />
         </button>
       </div>
@@ -175,7 +178,7 @@ export default function Home({ projects }) {
 }
 
 export function getStaticProps() {
-  const projects = loadProjects().map(({ id, title, subtitle, summary, group, preview, links }) =>
-    ({ id, title, subtitle, summary, group, preview, links }));
+  const projects = loadProjects().map(({ id, title, subtitle, result, summary, group, preview, links }) =>
+    ({ id, title, subtitle, result, summary, group, preview, links }));
   return { props: { projects } };
 }

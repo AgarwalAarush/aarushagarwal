@@ -1,6 +1,6 @@
 ---
-subtitle: "At-home check-ins for older adults"
-summary: "We built a voice journal and an on-device pill scanner for iPhone. Healthier placed second in healthcare at NexHacks."
+subtitle: "At-home check-ins"
+summary: "We built a voice journal and an on-device pill scanner for older adults using an iPhone."
 headline: "Connecting daily check-ins to clinical care"
 title: "Healthier"
 description: "**2nd Place in Healthcare at NexHacks** An AI-powered care layer that makes senior care observable through multimodal sensing, real-time feedback, and clinician-facing risk insights."
@@ -15,6 +15,7 @@ images:
   - "/images/healthier/tech-stack.jpeg"
 ranking: 3
 homepage:
+  result: "2nd in Healthcare at NexHacks"
   award: "2nd Place, Healthcare · NexHacks"
   competitionScale: "Among 1,500+ hackers"
   cardImage: "/generated/portfolio/healthier-preview.webp"
