@@ -194,7 +194,10 @@ export default function Home({ projects }) {
         </Fragment>
       ))}
       {notebook ? (
-        <p id="outside">Outside of work, I play basketball, read, and am training for my first Half Ironman.</p>
+        <section id="outside">
+          <h2>Outside of work</h2>
+          <p>I enjoy playing basketball and reading, particularly about history and technology. I&apos;m currently training for my first Half Ironman, which I hope to finish in the fall of 2027.</p>
+        </section>
       ) : (
         <section id="experience" className="earlier">
           <h2>Previously</h2>
