@@ -223,7 +223,10 @@
 .plateArt { position:absolute;inset:0;background-color:var(--paper) }
 .plateArt[aria-hidden=true] { visibility:hidden; pointer-events:none }
 .plateArt img { width:100%;height:auto;mix-blend-mode:multiply;user-select:none }
-.dark .plateArt img { filter:invert(1) hue-rotate(180deg) saturate(.78);mix-blend-mode:screen }
+.plateArt .nightArt, .dark .plateArt .dayArt { display:none }
+.dark .plateArt img { mix-blend-mode:screen }
+.dark .plateArt .nightArt { display:block }
+.dark .plateArt img:only-of-type { filter:invert(1) hue-rotate(180deg) saturate(.78) }
 .beam { position:absolute;inset:0;width:100%;color:#d54b15;pointer-events:none }
 .dark .beam { color:#ffb38e }
 @media(prefers-reduced-motion:no-preference) {

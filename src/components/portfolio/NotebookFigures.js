@@ -10,14 +10,16 @@ const plates = [
     alt: 'A watercolor of the CMS detector with particle tracks radiating from the beam pipe',
   },
   {
-    id: 'AutoReflex', src: '/generated/notebook/autoreflex-system.webp',
+    id: 'AutoReflex', src: '/generated/notebook/autoreflex-study.webp',
+    night: '/generated/notebook/autoreflex-night.webp',
     name: 'The AutoReflex setup',
     alt: 'A camera, Jetson Orin Nano and Raspberry Pi above a wrist servo that guides one mouse and a separate solenoid that clicks a second mouse',
   },
   {
-    id: 'FlashInfer', src: '/generated/notebook/ai-accelerator.webp',
+    id: 'FlashInfer', src: '/generated/notebook/accelerator-study.webp',
+    night: '/generated/notebook/accelerator-night.webp',
     name: 'Inside an AI accelerator',
-    alt: 'A GPU package with two compute dies, an exploded stack of high-bandwidth memory and orange traces forming a neural network',
+    alt: 'Exploded GPU package with a silver lid, two orange compute dies, stacked memory and a substrate traced in gold',
   },
 ];
 
@@ -78,8 +80,11 @@ export default function NotebookFigures({ expanded, selected, onSelect }) {
         aria-label={'Read about '+plate.id}>
         {plates.map((item, i) => (
           <span className="plateArt" key={item.id} aria-hidden={index !== i}>
-            <Image src={item.src} width={1120} height={1120} alt={item.alt} priority={i === 0}
+            <Image className={item.night ? 'dayArt' : undefined} src={item.src}
+              width={1120} height={1120} alt={item.alt} priority={i === 0}
               fetchPriority={i === 0 ? 'high' : 'low'} unoptimized draggable={false} />
+            {item.night && <Image className="nightArt" src={item.night} width={1120} height={1120}
+              alt={item.alt} fetchPriority="low" unoptimized draggable={false} />}
             {i === 0 && index === 0 && <Tracks/>}
           </span>
         ))}
