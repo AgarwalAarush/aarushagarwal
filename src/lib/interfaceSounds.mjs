@@ -63,7 +63,8 @@ export function renderCue(ctx, input, noise, cue) {
     gain.gain.exponentialRampToValueAtTime(.0001,end);
     osc.connect(gain).connect(direct ? ctx.destination : input);
     osc.start(t);
-    osc.stop(end+.01);
+    // Match the reference's short release after the gain reaches its floor.
+    osc.stop(end + (direct ? .03 : .02));
   }
   const bell = { direct:true, attack:4 };
   // Project opens and closes use the same pair as sound on and off.
