@@ -140,17 +140,16 @@ export default function Home({ projects }) {
       <div className="bio">
         <p>
           I study AI at <a href="https://www.cs.cmu.edu/">Carnegie Mellon</a>. In the <a href="https://www.cs.cmu.edu/~cxcscmu/">CXC group</a>,
-          I research how language models can learn new things without forgetting what they already know.
+          I research how language models can acquire new knowledge without forgetting what they already know.
         </p>
         <p>
-          At <a className="org" href="https://www.shopify.com/"><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</a>,
-          I trained and deployed a model that rewrites 500 million search queries a day.
-          I also contribute to <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>.
+          Previously, at <a className="org" href="https://www.shopify.com/"><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</a>,
+          I trained and deployed a language model that rewrites 500 million search queries a day.
+          I also contribute to <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>, making LLM inference faster.
         </p>
         <p>
-          I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>.
-          In our work with <a className="org" href="https://home.cern/"><Image unoptimized src={getAssetUrl('/images/cern.png')} width={16} height={16} alt="" />CERN</a>,
-          we sped up a particle reconstruction model by up to 16.2× compared with FAISS FlatL2.
+          I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>, a GPU algorithm we developed with <a className="org" href="https://home.cern/"><Image unoptimized src={getAssetUrl('/images/cern.png')} width={16} height={16} alt="" />CERN</a>
+          that accelerates particle reconstruction by up to 16.2×.
         </p>
       </div>
       {['research','projects'].map(group => (
