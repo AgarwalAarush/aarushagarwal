@@ -21,7 +21,7 @@ export default function Visual({ src, title, preview=false, active=true }) {
       <Image width={900} height={900} alt="Watercolor of the CMS particle detector" src="/generated/portfolio/detector.webp" unoptimized />
     </div>
   );
-  if (['routing','latency','cache'].includes(src)) return <ResearchFigure kind={src} />;
+  if (['routing','cache'].includes(src)) return <ResearchFigure kind={src} />;
   if (/\.(mp4|webm|ogg)$/i.test(src)) return active ? <PreviewVideo src={src} title={title}/> : null;
   return (
     <Image src={src} width={1600} height={900} alt={title} unoptimized

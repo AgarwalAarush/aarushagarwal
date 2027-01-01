@@ -87,13 +87,15 @@ function Entry({ work, expanded, toggle }) {
       <div className="reveal" id={target} inert={!open} aria-hidden={!open}>
         <div>
           <div className="workDetail">
-            <WorkLink id={id} expanded={expanded} origin={'media-'+id} className="workThumb" aria-label={'Read '+title}>
-              <Visual src={preview} title={title} preview active={open} />
-            </WorkLink>
+            {preview && (
+              <WorkLink id={id} expanded={expanded} origin={'media-'+id} className="workThumb" aria-label={'Read '+title}>
+                <Visual src={preview} title={title} preview active={open} />
+              </WorkLink>
+            )}
             <div>
               <p>{summary}</p>
               <div className="sourceLinks">
-                <WorkLink id={id} origin={'read-'+id} expanded={expanded}>Read</WorkLink>
+                <WorkLink id={id} origin={'read-'+id} expanded={expanded}>{preview ? 'Read' : 'Read the write-up →'}</WorkLink>
                 <Sources links={links.slice(0,3)} />
               </div>
             </div>

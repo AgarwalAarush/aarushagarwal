@@ -5,7 +5,6 @@ ranking: 2
 subtitle: Search ranking and inference
 description: I deployed a query rewriting model that cut median latency by 23% while matching the production model’s search relevance.
 headline: Making the first step of search faster
-visual: latency
 ---
 
 ### Before the results appear

@@ -38,7 +38,7 @@ export default function ProjectPage({ project }) {
         <meta name="description" content={summary} />
       </Head>
       <CloseWork project={project} />
-      <Gallery key={id} project={project} />
+      {project.gallery.length > 0 && <Gallery key={id} project={project} />}
       <article className="caseStudy" id="article">
         <h1>{headline}</h1>
         <div className="byline">Aarush Agarwal</div>

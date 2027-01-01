@@ -32,7 +32,7 @@ export function loadProjects() {
       result: data.homepage?.result || '',
       group: data.category === 'research' ? 'research' : 'projects',
       order: id === 'FastGraph' ? 0 : data.ranking ?? 99,
-      preview: data.homepage?.cardImage ? getAssetUrl(data.homepage.cardImage) : gallery[0],
+      preview: data.homepage?.cardImage ? getAssetUrl(data.homepage.cardImage) : gallery[0] ?? null,
       gallery, conceptAlt: data.conceptAlt || '', links, content,
     }];
   }).sort((a,b) => a.order - b.order);

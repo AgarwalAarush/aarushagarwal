@@ -161,6 +161,7 @@ html:has(.portfolio)::-webkit-scrollbar-thumb { background: #8886; }
 .reveal[aria-hidden=false] { grid-template-rows:1fr;visibility:visible }
 .reveal > div { min-height:0;overflow:hidden }
 .workDetail { display:grid;grid-template-columns:52.5% minmax(0,1fr);align-items:center;gap:18px;padding:4px 0 18px;font-size:14px;line-height:1.54 }
+.workDetail > :only-child { grid-column:1/-1 }
 .workThumb { position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--fill) }
 .workThumb:after { content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #81818127;border-radius:inherit }
 .workThumb > :is(img,video) { width:100%;height:100%;object-fit:cover;position:absolute }

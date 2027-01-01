@@ -1,18 +1,10 @@
 import { useId } from 'react';
 
-const benchmarks = {
-  latency: {
-    title: 'Query rewriting', context: 'Shopify',
-    measure: 'Median latency relative to baseline',
-    before: 'Baseline', after: 'Optimized', a: 100, b: 77, unit: '%',
-    difference: '23% lower latency',
-  },
-  cache: {
+const kernelBenchmark = {
     title: 'First-call latency', context: 'FlashInfer',
     measure: 'MXFP8 matrix multiplication on Blackwell',
     before: 'Compile kernel', after: 'Load from disk', a: 330, b: 40, unit: ' ms',
     difference: '290 ms saved',
-  },
 };
 
 function Benchmark({ data }) {
@@ -81,5 +73,5 @@ function Routing() {
 }
 
 export default function ResearchFigure({ kind }) {
-  return kind === 'routing' ? <Routing/> : <Benchmark data={benchmarks[kind]}/>;
+  return kind === 'routing' ? <Routing/> : <Benchmark data={kernelBenchmark}/>;
 }
