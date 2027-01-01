@@ -43,12 +43,18 @@ const earlierRoles = [
   {
     id: 'Felicis', title: 'Felicis', subtitle: 'VentureHacks at CMU', group: 'research',
     context: 'Venture fellow', brief: true, links: [['Felicis', 'https://www.felicis.com/']],
-    summary: 'I helped run VentureHacks at CMU. We brought 53 builders together for eight hours and ended the day with 20 demos.',
+    bullets: [
+      'Co-organized VentureHacks at CMU for 53 builders.',
+      'Teams built and demoed 20 projects in eight hours.',
+    ],
   },
   {
     id: 'ShopifyFraud', title: 'Shopify', subtitle: 'Buyer fraud detection', group: 'research',
     context: 'ML Engineering', brief: true, links: [],
-    summary: 'My first summer at Shopify, I cut training iteration time by 70% and improved buyer fraud detection accuracy by 3%.',
+    bullets: [
+      'Improved buyer fraud detection accuracy by 3%.',
+      'Cut model training time per iteration by 70%.',
+    ],
   },
 ];
 
