@@ -1,5 +1,6 @@
 import '../styles/globals.css';
 import '../styles/portfolio.css';
+import '../styles/notebook.css';
 import { ThemeProvider } from 'next-themes';
 import { WorkHistory } from '../components/portfolio/WorkHistory';
 import { Preferences } from '../components/portfolio/Preferences';

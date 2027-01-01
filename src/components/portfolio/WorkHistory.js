@@ -48,5 +48,5 @@ export function useRestoreWork() {
     });
     return () => cancelAnimationFrame(frame);
   }, [previous,trail]);
-  return previous?.expanded;
+  return previous;
 }

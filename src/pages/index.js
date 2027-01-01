@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { Controls } from '../components/portfolio/Preferences';
-import { useRestoreWork, WorkLink } from '../components/portfolio/WorkHistory';
+import NotebookFigures from '../components/portfolio/NotebookFigures';
+import { useRestoreWork, useWorkBase, WorkLink } from '../components/portfolio/WorkHistory';
 import Visual, { Sources } from '../components/portfolio/Visual';
 import { loadProjects } from '../lib/portfolio';
 import { getAssetUrl, getSiteOrigin } from '../lib/assets';
@@ -62,8 +63,10 @@ const personStructuredData = {
 };
 
 function Entry({ work, expanded, toggle }) {
+  const notebook = useWorkBase() === '/notebook';
   const { id, title, preview, subtitle, result, summary, links } = work;
   const open = expanded === id;
+  const showMedia = preview && !(notebook && id === 'FastGraph');
   const target = 'preview-'+id;
   const trigger = {
     onClick: () => toggle(open ? null : id),
@@ -87,7 +90,7 @@ function Entry({ work, expanded, toggle }) {
       <div className="reveal" id={target} inert={!open} aria-hidden={!open}>
         <div>
           <div className="workDetail">
-            {preview && (
+            {showMedia && (
               <WorkLink id={id} expanded={expanded} origin={'media-'+id} className="workThumb" aria-label={'Read '+title}>
                 <Visual src={preview} title={title} preview active={open} />
               </WorkLink>
@@ -95,7 +98,7 @@ function Entry({ work, expanded, toggle }) {
             <div>
               <p>{summary}</p>
               <div className="sourceLinks">
-                <WorkLink id={id} origin={'read-'+id} expanded={expanded}>{preview ? 'Read' : 'Read the write-up →'}</WorkLink>
+                <WorkLink id={id} origin={'read-'+id} expanded={expanded}>{showMedia ? 'Read' : 'Read the write-up →'}</WorkLink>
                 <Sources links={links.slice(0,3)} />
               </div>
             </div>
@@ -107,7 +110,9 @@ function Entry({ work, expanded, toggle }) {
 }
 
 export default function Home({ projects }) {
-  const restored = useRestoreWork();
+  const notebook = useWorkBase() === '/notebook';
+  const previous = useRestoreWork();
+  const restored = previous?.expanded;
   const [expanded, toggle] = useState(restored);
   useEffect(() => {
     function revealHash() {
@@ -121,6 +126,7 @@ export default function Home({ projects }) {
   return (
     <main className="profile">
       <Head>
+        {notebook && <meta name="robots" content="noindex" />}
         <title>Aarush Agarwal — ML Systems &amp; Research</title>
         <meta name="description" content="Aarush Agarwal’s research at Carnegie Mellon, machine learning work at Shopify, GPU systems contributions and projects with friends." />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }} />
@@ -154,6 +160,8 @@ export default function Home({ projects }) {
           that accelerates particle reconstruction by up to 16.2×.
         </p>
       </div>
+      {notebook && <NotebookFigures expanded={expanded}
+        initial={previous?.origin === 'illustration' ? previous.id : undefined} />}
       {['research','projects'].map(group => (
         <section id={group} key={group}>
           <h2>{group === 'research' ? 'Selected work' : 'Built with friends'}</h2>

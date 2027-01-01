@@ -1,0 +1,237 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('/fonts/Newsreader-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url('/fonts/Caveat-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.portfolio.notebook {
+  --paper: #f9f7f0;
+  --ink: #24231e;
+  --copy: #414038;
+  --soft: #6a675d;
+  --rule: #56432735;
+  --fill: #eeeae0;
+  --surface: #fffdf7;
+  --pencil: #ad451e;
+  --marker: #ffdda3;
+  --book: Newsreader, Georgia, serif;
+  isolation:isolate;
+  position:relative;
+}
+.dark .portfolio.notebook {
+  --paper: #1c1c19;
+  --ink: #f3efe5;
+  --copy: #d6d3ca;
+  --soft: #b3afa4;
+  --rule: #e3d9be40;
+  --fill: #2b2b25;
+  --surface:#393931;
+  --pencil: #ffa777;
+  --marker: #553115;
+}
+.notebook::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.046;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='158' height='158'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23767570' filter='url(%23n)' d='M0 0H158V158H0z'/%3E%3C/svg%3E");
+}
+.notebook .selectionLayer i { background:var(--marker);border-radius:5px }
+.notebook:not(.customSelection) ::selection { background:var(--marker);color:var(--ink) }
+.notebook :focus-visible { outline-color:var(--pencil) }
+.notebook a { text-underline-offset:.2em }
+.notebook a:hover { text-decoration-color:var(--pencil) }
+.notebook .profile {
+  display:grid;
+  grid-template-columns:minmax(472px,548px) minmax(0,1fr);
+  column-gap:clamp(44px,6.1vw,88px);
+  padding:clamp(56px,8vh,104px) 5% 104px;
+  box-sizing:content-box;
+  width:min(90%,1112px);
+  font-size:16px;
+  line-height:1.68;
+}
+.notebook .profile > :not(.plates) { grid-column:1;min-width:0 }
+.notebook .profile > header {
+  display:grid;
+  align-items:center;
+  grid-template-columns:78px auto max-content;
+  grid-template-rows:auto auto auto;
+  column-gap:21px;
+}
+.notebook .profileTop { display:contents }
+.notebook .profileTop > img {
+  grid-column:1;
+  grid-row:1/3;
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--rule);
+}
+.notebook .profile .preferences { grid-column:3;grid-row:1/3;align-self:start;margin-top:7px }
+.notebook .profile header h1 {
+  grid-area:1/2;
+  font:500 38px/1.03 var(--book);
+  letter-spacing:-.049em;
+  align-self:end;
+}
+.notebook .profile header p {
+  grid-area:2/2;
+  font-size:15px;
+  align-self:start;
+  font-weight:430;
+  letter-spacing:-.013em;
+  margin-top:4px;
+}
+.notebook .profile nav {
+  grid-area:3/1/4/-1;
+  gap:22px;
+  margin-top:21px;
+  font-size:14px;
+}
+.notebook .profile nav a { color:var(--copy) }
+.notebook .bio { margin-top:26px }
+.notebook .bio a { font-weight:470 }
+.notebook .bio #paper-link {
+  position:relative;
+  display:inline-block;
+  text-decoration:none;
+  color:var(--pencil);
+}
+.notebook #paper-link::after {
+  content:"";
+  position:absolute;
+  left:-2px;right:-3px;bottom:0;height:5px;
+  background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='83' height='5' viewBox='0 0 83 5' preserveAspectRatio='none'%3E%3Cpath d='M1 3.8Q40 -.6 82 2 M12 4Q48 1 69 3' stroke='%23d46736' stroke-width='1.1' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  transition:transform .2s var(--ease);
+}
+.notebook #paper-link:hover::after { transform:translateY(1px) scaleX(1.08) }
+.notebook .profile section { margin-top:43px }
+.notebook .profile h2 {
+  display:flex;
+  align-items:center;
+  gap:19px;
+  font:500 25px/1.25 var(--book);
+  letter-spacing:-.034em;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.notebook .profile h2::after { content:"";height:1px;flex:1;background:var(--rule);margin-bottom:.14em }
+.notebook .workLine { gap:13px }
+.notebook .workLine button { font-size:14px;min-height:45px }
+.notebook .workLine a { font-weight:510 }
+.notebook .workLine button[aria-expanded=true] svg { color:var(--pencil) }
+.notebook .workDetail { padding:6px 0 21px;font-size:14px;line-height:1.6 }
+.notebook .workDetail > :only-child { max-width:51ch }
+.notebook .sourceLinks { gap:6px 16px }
+.notebook .sourceLinks a:first-child { color:var(--pencil) }
+.notebook .earlier h2 { margin-bottom:16px }
+.notebook .caseStudy :is(h1,h2,h3,h4) { font-family:var(--book);line-height:1.18 }
+.notebook .caseStudy h1 { font-size:clamp(32px,4vw,42px);letter-spacing:-.04em }
+.notebook .caseStudy :is(h2,h3) { font-size:26px }
+.notebook .caseStudy h4 { font-size:22px }
+.notebook .caseStudy li::marker { color:var(--pencil) }
+
+/* Keep the figure in the margin alongside all six sections. */
+.plates {
+  grid-area:1/2/7/3;
+  position:sticky;
+  align-self:start;
+  top:clamp(44px,calc(50svh - 312px),170px);
+  width:100%;
+  max-width:min(500px,calc(100svh - 145px));
+  justify-self:center;
+  padding-top:18px;
+  touch-action:pan-y pinch-zoom;
+}
+.plateLink,.plateArt { position:relative;display:block;aspect-ratio:1 }
+.plateArt { background-color:var(--paper) }
+.plateArt img { width:100%;height:auto;mix-blend-mode:multiply;user-select:none }
+.dark .plateArt img { filter:invert(1) hue-rotate(180deg) saturate(.78);mix-blend-mode:screen }
+.beam { position:absolute;inset:0;width:100%;color:#d54b15;pointer-events:none }
+.dark .beam { color:#ffb38e }
+@media(prefers-reduced-motion:no-preference) {
+  .plateArt { animation:plateIn .34s var(--ease) }
+  .beam path { animation:flight 1.55s cubic-bezier(.16,.42,.48,.96) 2 }
+  .plateLink:hover .beam path { animation-name:trace }
+}
+@keyframes plateIn { from { opacity:.14;transform:translateY(4px) } }
+@keyframes flight { to { stroke-dashoffset:-103 } }
+@keyframes trace { to { stroke-dashoffset:-103 } }
+.plates figcaption {
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  margin-top:18px;
+  color:var(--pencil);
+}
+.plates figcaption > span:first-child { font:500 24px/1.15 Caveat,cursive;transform:rotate(-1deg) }
+.plateNumber {
+  font:400 11px/1 var(--font-code);
+  color:var(--soft);
+  display:inline-block;vertical-align:middle;
+  text-transform:uppercase;letter-spacing:.05em;
+  margin:0 6px 4px 0;
+}
+.plateControls { display:flex;gap:5px }
+.plateControls button {
+  display:grid;place-items:center;
+  width:32px;height:32px;
+  background:var(--fill);border-radius:50%;color:var(--copy);
+  transition:color .18s,background .18s;
+}
+.plateControls button:hover { color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--paper)) }
+@media(min-width:945px) and (max-width:1130px) {
+  .notebook .profile { grid-template-columns:minmax(454px,1.35fr) minmax(0,1fr);column-gap:42px }
+  .plates figcaption { gap:10px }
+  .plates figcaption > span:first-child { font-size:21px }
+  .plateNumber { display:none }
+}
+@media(max-width:944px) {
+  .notebook .profile { width:auto;max-width:550px;padding:46px 26px 80px;display:block }
+  .plates { position:relative;top:auto;padding:0;max-width:none;margin:34px auto 2px }
+  .plateLink { width:min(74%,302px);margin:auto }
+  .plates figcaption { margin-top:10px;gap:14px }
+  .plates figcaption > span:first-child { font-size:21px }
+  .plateControls button { width:36px;height:36px }
+}
+@media(max-width:560px) {
+  .notebook .profile { padding:36px 22px 64px;font-size:15px;line-height:1.65 }
+  .notebook .profile > header { grid-template-columns:58px 1fr;column-gap:15px }
+  .notebook .profileTop > img { height:56px;width:56px }
+  .notebook .profile header h1 { font-size:30px }
+  .notebook .profile header p { font-size:14px;margin-top:2px }
+  .notebook .profile .preferences { grid-area:3/2/4/3;justify-self:end;margin-top:15px;align-self:center }
+  .notebook .profile nav { font-size:13px;gap:13px;margin-top:15px;justify-self:start }
+  .notebook .profile .preferences { z-index:1 }
+  .notebook .profile .schemes button { width:26px;height:28px }
+  .notebook .profile section { margin-top:37px }
+  .notebook .profile h2 { font-size:23px }
+  .notebook .workLine button { font-size:13px }
+  .notebook .workLine { gap:10px }
+  .notebook .bio { margin-top:20px }
+  .plateNumber { display:none }
+  .plateLink { width:min(72%,238px) }
+}
+@media(max-width:389px) {
+  .notebook .profile { padding-inline:17px }
+  .notebook .profile header h1 { font-size:28px }
+  .notebook .profile nav { gap:10px }
+  .notebook .profile .preferences { gap:3px }
+  .notebook .profile .preferences button { width:27px;height:28px }
+}
+@media(max-width:349px) {
+  .notebook .profile nav { font-size:12px;gap:8px }
+  .notebook .profile header h1 { font-size:26px }
+  .notebook .profile .preferences button { width:25px }
+  .notebook .plates figcaption { gap:6px }
+  .notebook .plates figcaption > span:first-child { font-size:19px }
+}
