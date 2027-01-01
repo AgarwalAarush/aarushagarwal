@@ -289,10 +289,9 @@
   .plate figcaption { font-size:19px }
 }
 
-.notebook .profile footer { display:grid; grid-template-columns:1fr auto; margin-top:40px; row-gap:30px }
+.notebook .profile footer { margin-top:24px }
 .notebook .signature {
   display:block;
-  grid-column:1/-1;
   width:clamp(165px, 36%, 192px);
   height:auto;
   margin-left:-4px;

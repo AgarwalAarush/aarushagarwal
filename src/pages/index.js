@@ -207,9 +207,12 @@ export default function Home({ projects }) {
         </section>
       )}
       <footer>
-        <a href="mailto:aarusha@andrew.cmu.edu">aarusha@andrew.cmu.edu</a>
-        <Link href="/notes" prefetch={false}>Notes</Link>
-        {notebook && <Signature />}
+        {notebook ? <Signature /> : (
+          <>
+            <a href="mailto:aarusha@andrew.cmu.edu">aarusha@andrew.cmu.edu</a>
+            <Link href="/notes" prefetch={false}>Notes</Link>
+          </>
+        )}
       </footer>
     </main>
   );
