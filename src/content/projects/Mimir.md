@@ -8,7 +8,7 @@ github: "https://github.com/beeler-devs/Mimir"
 demo: ""
 devpost: "https://devpost.com/software/mimir-mjgh47"
 visual: "/generated/portfolio/mimir.webp"
-conceptAlt: "Mimir whiteboard tutor welcome screen with a hand-drawn torus on graph paper"
+conceptAlt: "Mimir’s AI whiteboard tutor with an illustrated blue ringed planet, orbital paths and a Start a session button"
 image: "/images/mimir/example.jpeg"
 images:
   - "/images/mimir/example.jpeg"
