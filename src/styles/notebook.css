@@ -62,7 +62,7 @@
   font-size:16px;
   line-height:1.68;
 }
-.notebook .profile > :not(.plates) { grid-column:1;min-width:0 }
+.notebook .profile > :not(.plate) { grid-column:1;min-width:0 }
 .notebook .profile > header {
   display:grid;
   align-items:center;
@@ -179,7 +179,7 @@
 .notebook .sourceLinks { gap:6px 16px; font-size:13px; line-height:1.6 }
 .notebook .sourceLinks a { color:var(--ink); font-weight:455; text-underline-offset:.25em }
 .notebook .sourceLinks a:hover { color:var(--pencil) }
-.notebook .earlier h2 { margin-bottom:12px }
+.notebook #outside { margin-top:43px }
 .notebook .hackIntro { font-size:15px; line-height:1.6; margin:0 0 11px; text-wrap:balance }
 @container (max-width:505px) {
   .notebook .workLine button {
@@ -207,22 +207,20 @@
 .notebook .caseStudy h4 { font-size:22px }
 .notebook .caseStudy li::marker { color:var(--pencil) }
 
-/* Keep the figure in the margin alongside all six sections. */
-.plates {
-  grid-area:1/2/7/3;
-  position:sticky;
+/* Figures sit beside their sections on wide screens and follow them in reading order. */
+.plate {
+  grid-column:2;
   align-self:start;
-  top:clamp(44px,calc(50svh - 312px),170px);
-  width:100%;
-  max-width:min(500px,calc(100svh - 145px));
   justify-self:center;
-  padding-top:18px;
-  touch-action:pan-y pinch-zoom;
+  width:100%;
+  margin:0;
 }
-.plateLink { position:relative;display:block;aspect-ratio:1 }
-.plateArt { position:absolute;inset:0;background-color:var(--paper) }
-.plateArt[aria-hidden=true] { visibility:hidden; pointer-events:none }
-.plateArt img { width:100%;height:auto;mix-blend-mode:multiply;user-select:none }
+.plate-bio { grid-row:1 / 3;max-width:374px }
+.plate-research { grid-row:3;max-width:328px;margin-top:24px }
+.plate-projects { grid-row:4 / 6;max-width:384px;margin-top:46px }
+.plateLink { display:block }
+.plateArt { display:block;position:relative;aspect-ratio:1;background-color:var(--paper) }
+.plateArt img { display:block;width:100%;height:auto;mix-blend-mode:multiply;user-select:none }
 .plateArt .dayArt { filter:brightness(1.024) }
 .plateArt .nightArt, .dark .plateArt .dayArt { display:none }
 .dark .plateArt img { mix-blend-mode:screen }
@@ -231,19 +229,18 @@
 .beam { position:absolute;inset:0;width:100%;color:#d54b15;pointer-events:none }
 .dark .beam { color:#ffb38e }
 @media(prefers-reduced-motion:no-preference) {
-  .plateArt[aria-hidden=false] { animation:plateIn .34s var(--ease) }
   .beam path { animation:flight 1.55s cubic-bezier(.16,.42,.48,.96) 2 }
   .plateLink:hover .beam path { animation-name:trace }
 }
-@keyframes plateIn { from { opacity:.14;transform:translateY(4px) } }
 @keyframes flight { to { stroke-dashoffset:-103 } }
 @keyframes trace { to { stroke-dashoffset:-103 } }
-.plates figcaption {
-  display:flex;align-items:center;justify-content:center;gap:20px;
-  margin-top:18px;
+.plate figcaption {
+  margin-top:10px;
+  text-align:center;
+  font:500 22px/1.15 Caveat,cursive;
   color:var(--pencil);
+  transform:rotate(-1deg);
 }
-.plates figcaption > span:first-child { font:500 24px/1.15 Caveat,cursive;transform:rotate(-1deg) }
 .plateNumber {
   font:400 11px/1 var(--font-code);
   color:var(--soft);
@@ -251,30 +248,17 @@
   text-transform:uppercase;letter-spacing:.05em;
   margin:0 6px 4px 0;
 }
-.plateControls { display:flex;gap:5px }
-.plateControls button {
-  display:grid;place-items:center;
-  width:32px;height:32px;
-  background:var(--fill);border-radius:50%;color:var(--copy);
-  transition:color .18s,background .18s;
-}
-.plateControls button:hover { color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--paper)) }
 @media(min-width:945px) and (max-width:1080px) {
   .notebook .profile header h1 { font-size:32px }
 }
 @media(min-width:945px) and (max-width:1130px) {
   .notebook .profile { grid-template-columns:minmax(454px,1.35fr) minmax(0,1fr);column-gap:42px }
-  .plates figcaption { gap:10px }
-  .plates figcaption > span:first-child { font-size:21px }
-  .plateNumber { display:none }
+  .plate figcaption { font-size:21px }
 }
 @media(max-width:944px) {
   .notebook .profile { width:auto;max-width:550px;padding:46px 26px 80px;display:block }
-  .plates { position:relative;top:auto;padding:0;max-width:none;margin:34px auto 2px }
-  .plateLink { width:min(74%,302px);margin:auto }
-  .plates figcaption { margin-top:10px;gap:14px }
-  .plates figcaption > span:first-child { font-size:21px }
-  .plateControls button { width:36px;height:36px }
+  .plate { width:min(74%,292px);margin:30px auto 0 }
+  .plate figcaption { font-size:21px }
 }
 @media(max-width:560px) {
   .notebook .profile { padding:36px 22px 64px;font-size:15px;line-height:1.65 }
@@ -290,7 +274,7 @@
   .notebook .profile section { margin-top:37px }
   .notebook .bio { margin-top:20px }
   .plateNumber { display:none }
-  .plateLink { width:min(72%,238px) }
+  .plate { width:min(72%,238px);margin-top:24px }
 }
 @media(max-width:389px) {
   .notebook .profile { padding-inline:17px }
@@ -303,8 +287,7 @@
   .notebook .profile nav { font-size:12px;gap:8px }
   .notebook .profile header h1 { font-size:26px }
   .notebook .profile .preferences button { width:25px }
-  .notebook .plates figcaption { gap:6px }
-  .notebook .plates figcaption > span:first-child { font-size:19px }
+  .plate figcaption { font-size:19px }
 }
 
 .notebook .profile footer { display:grid; grid-template-columns:1fr auto; margin-top:40px; row-gap:30px }

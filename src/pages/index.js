@@ -1,11 +1,11 @@
-import { useState, useEffect, useCallback } from 'react';
+import { Fragment, useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import Signature from '../components/portfolio/Signature';
 import { Controls } from '../components/portfolio/Preferences';
-import NotebookFigures, { hasIllustration } from '../components/portfolio/NotebookFigures';
+import NotebookFigure from '../components/portfolio/NotebookFigures';
 import { useRestoreWork, useWorkBase, WorkLink } from '../components/portfolio/WorkHistory';
 import Visual, { Sources } from '../components/portfolio/Visual';
 import { homepageProjects } from '../lib/portfolio';
@@ -128,23 +128,17 @@ export default function Home({ projects }) {
   const headings = notebook
     ? { research: 'Experience', projects: 'Hackathons' }
     : { research: 'Selected work', projects: 'Built with friends' };
-  const previous = useRestoreWork();
-  const restored = previous?.expanded;
+  const restored = useRestoreWork()?.expanded;
   const [expanded, setExpanded] = useState(restored);
-  const [illustration, setIllustration] = useState(previous?.origin === 'illustration' ? previous.id : restored);
-  const toggle = useCallback(id => {
-    setExpanded(id);
-    if (notebook && hasIllustration(id)) setIllustration(id);
-  }, [notebook]);
   useEffect(() => {
     function revealHash() {
       const match = projects.find(work => '#work-' + work.id === window.location.hash);
-      if (match) toggle(match.id);
+      if (match) setExpanded(match.id);
     }
     if (restored === undefined) revealHash();
     window.addEventListener('hashchange', revealHash);
     return () => window.removeEventListener('hashchange', revealHash);
-  }, [projects, restored, toggle]);
+  }, [projects, restored]);
   return (
     <main className="profile">
       <Head>
@@ -182,25 +176,25 @@ export default function Home({ projects }) {
           that accelerates particle reconstruction by up to 16.2×.
         </p>
       </div>
-      {notebook && <NotebookFigures expanded={expanded} selected={illustration} onSelect={setIllustration} />}
+      {notebook && <NotebookFigure section="bio" expanded={expanded} />}
       {Object.entries(headings).map(([group, heading]) => (
-        <section id={group} key={group}>
-          <h2>{heading}</h2>
-          {notebook && group === 'projects' && (
-            <p className="hackIntro">A few sleep-deprived weekends with friends.</p>
-          )}
-          <ul>
-            {projects.filter(item => item.group === group).map(item => (
-              <Entry work={item} key={item.id} expanded={expanded} toggle={toggle} />
-            ))}
-          </ul>
-        </section>
+        <Fragment key={group}>
+          <section id={group}>
+            <h2>{heading}</h2>
+            {notebook && group === 'projects' && (
+              <p className="hackIntro">A few sleep-deprived weekends with friends.</p>
+            )}
+            <ul>
+              {projects.filter(item => item.group === group).map(item => (
+                <Entry work={item} key={item.id} expanded={expanded} toggle={setExpanded} />
+              ))}
+            </ul>
+          </section>
+          {notebook && <NotebookFigure section={group} expanded={expanded} />}
+        </Fragment>
       ))}
       {notebook ? (
-        <section id="outside" className="earlier">
-          <h2>Outside of work</h2>
-          <p>I play basketball. If you know a good pickup game in Pittsburgh, <a href="mailto:aarusha@andrew.cmu.edu">let me know</a>.</p>
-        </section>
+        <p id="outside">Outside of work, I play basketball, read, and am training for my first Half Ironman.</p>
       ) : (
         <section id="experience" className="earlier">
           <h2>Previously</h2>
