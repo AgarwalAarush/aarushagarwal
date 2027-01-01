@@ -8,7 +8,7 @@ github: "https://github.com/scrappydevs/haven"
 demo: "https://www.youtube.com/watch?v=sxdgpbTRsMs"
 devpost: "https://devpost.com/software/haven-536r1q"
 visual: "/generated/portfolio/haven.webp"
-conceptAlt: "3D ward map with room 302 selected beside a patient handoff and a heart rate trace"
+conceptAlt: "Haven night shift welcome screen with an illuminated hospital in blue halftone and an Open ward button"
 image: "/images/haven/haven.png"
 images:
   - "/images/haven/haven.png"
