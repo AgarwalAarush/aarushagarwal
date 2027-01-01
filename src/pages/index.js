@@ -124,6 +124,7 @@ function Entry({ work, expanded, toggle }) {
 
 export default function Home({ projects }) {
   const notebook = useWorkBase() === '/notebook';
+  const Shopify = notebook ? 'span' : 'a';
   const headings = notebook
     ? { research: 'Experience', projects: 'Hackathons' }
     : { research: 'Selected work', projects: 'Built with friends' };
@@ -172,7 +173,7 @@ export default function Home({ projects }) {
           I research how language models can acquire new knowledge without forgetting what they already know.
         </p>
         <p>
-          Previously, at <a className="org" href="https://www.shopify.com/"><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</a>,
+          Previously, at <Shopify className="org" href={notebook ? undefined : 'https://www.shopify.com/'}><Image unoptimized src="/generated/portfolio/shopify.svg" width={14} height={16} alt="" />Shopify</Shopify>,
           I trained and deployed a language model that rewrites 500 million search queries a day.
           I also contribute to <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>, making LLM inference faster.
         </p>

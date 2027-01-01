@@ -106,6 +106,7 @@
 .notebook .profile nav a { color:var(--copy) }
 .notebook .bio { margin-top:26px }
 .notebook .bio a { font-weight:470 }
+.notebook .bio span.org { color:var(--ink); font-weight:470 }
 .notebook .bio .cern img {
   height:1.16em;
   vertical-align:-.18em;
