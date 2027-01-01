@@ -148,7 +148,7 @@ export default function Home({ projects }) {
           I also contribute to <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>, making LLM inference faster.
         </p>
         <p>
-          I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>, a GPU algorithm we developed with <a className="org" href="https://home.cern/"><Image unoptimized src={getAssetUrl('/images/cern.png')} width={16} height={16} alt="" />CERN</a>
+          I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>, a GPU algorithm we developed with <a className="org" href="https://home.cern/"><Image unoptimized src={getAssetUrl('/images/cern.png')} width={16} height={16} alt="" />CERN</a>{" "}
           that accelerates particle reconstruction by up to 16.2×.
         </p>
       </div>
