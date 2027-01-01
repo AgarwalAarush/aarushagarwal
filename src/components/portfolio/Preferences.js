@@ -14,15 +14,19 @@ export function Preferences({ children }) {
   useEffect(() => {
     if (!enabled) return;
     let last = -Infinity;
+    function audibleTarget(event) {
+      const target = event.target.closest?.('.portfolio a, .portfolio button');
+      return target?.closest('[data-silent]') ? null : target;
+    }
     function over(event) {
       if (event.pointerType !== 'mouse') return;
-      const target = event.target.closest?.('.portfolio a, .portfolio button');
+      const target = audibleTarget(event);
       if (!target || target.contains(event.relatedTarget) || performance.now()-last < 60) return;
       last = performance.now();
       playCue('hover');
     }
     function activate(event) {
-      const target = event.target.closest?.('.portfolio a, .portfolio button');
+      const target = audibleTarget(event);
       if (!target || target.disabled || event.metaKey || event.ctrlKey) return;
       const cue = target.dataset.cue ?? (target.matches('a') ? 'link' : '');
       if (cue) playCue(cue);

@@ -2,7 +2,6 @@ import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WorkLink } from './WorkHistory';
-import { useCue } from './Preferences';
 
 const plates = [
   {
@@ -44,7 +43,6 @@ function Tracks() {
 export default function NotebookFigures({ expanded, initial }) {
   const [index, setIndex] = useState(() => Math.max(0, plates.findIndex(p => p.id === initial)));
   const plate = plates[index];
-  const cue = useCue();
   const start = useRef(null);
   const change = delta => setIndex(i => (i + delta + plates.length) % plates.length);
 
@@ -52,7 +50,6 @@ export default function NotebookFigures({ expanded, initial }) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      cue('glass');
       change(event.key === 'ArrowRight' ? 1 : -1);
     }
   }
@@ -64,7 +61,6 @@ export default function NotebookFigures({ expanded, initial }) {
     const dx = event.changedTouches[0].clientX - from.clientX;
     const dy = event.changedTouches[0].clientY - from.clientY;
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      cue('glass');
       change(dx < 0 ? 1 : -1);
     }
   }
@@ -86,11 +82,11 @@ export default function NotebookFigures({ expanded, initial }) {
         <span aria-live="polite" aria-atomic="true">
           <span className="plateNumber">Fig. {index+1}</span> {plate.name}
         </span>
-        <span className="plateControls">
-          <button type="button" aria-label="Previous illustration" onClick={() => change(-1)} data-cue="glass">
+        <span className="plateControls" data-silent="">
+          <button type="button" aria-label="Previous illustration" onClick={() => change(-1)}>
             <ChevronLeft size={16}/>
           </button>
-          <button type="button" aria-label="Next illustration" onClick={() => change(1)} data-cue="glass">
+          <button type="button" aria-label="Next illustration" onClick={() => change(1)}>
             <ChevronRight size={16}/>
           </button>
         </span>
