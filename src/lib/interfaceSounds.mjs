@@ -37,7 +37,7 @@ export function playCue(cue) {
 
 export function renderCue(ctx, input, noise, cue) {
   const now = ctx.currentTime;
-  function tone(from, to, ms, peak, { delay=0, attack=3, glide=ms, direct=false, type='sine' }={}) {
+  function tone(from, to, ms, peak, { delay=0, attack=3, glide=ms, direct=false, soft=false, type='sine' }={}) {
     const t = now + delay/1000;
     const end = t + ms/1000;
     const osc = ctx.createOscillator();
@@ -46,14 +46,23 @@ export function renderCue(ctx, input, noise, cue) {
     osc.frequency.setValueAtTime(from, t);
     osc.frequency.exponentialRampToValueAtTime(to, t+glide/1000);
     gain.gain.setValueAtTime(.0001,t);
-    gain.gain.exponentialRampToValueAtTime(peak,t+attack/1000);
+    if (soft) {
+      gain.gain.linearRampToValueAtTime(peak,t+attack/1000);
+      gain.gain.exponentialRampToValueAtTime(peak*.4,t+(end-t)*.26);
+    } else {
+      gain.gain.exponentialRampToValueAtTime(peak,t+attack/1000);
+    }
     gain.gain.exponentialRampToValueAtTime(.0001,end);
     osc.connect(gain).connect(direct ? ctx.destination : input);
     osc.start(t);
     osc.stop(end+.01);
   }
   const bell = { direct:true, attack:4 };
-  if (cue === 'open' || cue === 'close') {
+  if (cue === 'article') {
+    // A single rounded tap, with a quiet overtone that fades before the body.
+    tone(266,304,228,.128,{ direct:true, soft:true, attack:11, glide:83 });
+    tone(532,608,102,.025,{ direct:true, soft:true, attack:8, glide:83 });
+  } else if (cue === 'open' || cue === 'close') {
     const [a,b] = cue === 'open' ? [660,990] : [990,660];
     tone(a,a,70,.112,bell);
     tone(b,b,90,.112,{ ...bell,delay:70 });
