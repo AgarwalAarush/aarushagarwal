@@ -219,14 +219,15 @@
   padding-top:18px;
   touch-action:pan-y pinch-zoom;
 }
-.plateLink,.plateArt { position:relative;display:block;aspect-ratio:1 }
-.plateArt { background-color:var(--paper) }
+.plateLink { position:relative;display:block;aspect-ratio:1 }
+.plateArt { position:absolute;inset:0;background-color:var(--paper) }
+.plateArt[aria-hidden=true] { visibility:hidden; pointer-events:none }
 .plateArt img { width:100%;height:auto;mix-blend-mode:multiply;user-select:none }
 .dark .plateArt img { filter:invert(1) hue-rotate(180deg) saturate(.78);mix-blend-mode:screen }
 .beam { position:absolute;inset:0;width:100%;color:#d54b15;pointer-events:none }
 .dark .beam { color:#ffb38e }
 @media(prefers-reduced-motion:no-preference) {
-  .plateArt { animation:plateIn .34s var(--ease) }
+  .plateArt[aria-hidden=false] { animation:plateIn .34s var(--ease) }
   .beam path { animation:flight 1.55s cubic-bezier(.16,.42,.48,.96) 2 }
   .plateLink:hover .beam path { animation-name:trace }
 }

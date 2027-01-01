@@ -10,14 +10,14 @@ const plates = [
     alt: 'A watercolor of the CMS detector with particle tracks radiating from the beam pipe',
   },
   {
-    id: 'FlashInfer', src: '/generated/notebook/gpu.webp',
-    name: 'Inside a graphics card',
-    alt: 'An exploded view of a graphics card, from the cooling fins to the GPU die',
+    id: 'AutoReflex', src: '/generated/notebook/autoreflex.webp',
+    name: 'The AutoReflex wrist rig',
+    alt: 'A gloved hand on a mouse, a blue servo mount strapped to the wrist and an exploded view of the mechanism',
   },
   {
-    id: 'ProVision', src: '/generated/notebook/tennis.webp',
-    name: 'Anatomy of a forehand',
-    alt: 'A table tennis player mid-swing with sketches of the movement and ball trajectory',
+    id: 'FlashInfer', src: '/generated/notebook/gpu-rack.webp',
+    name: 'A liquid-cooled GPU rack',
+    alt: 'An engineer inspecting a pulled-out compute tray with copper cooling plates in an AI server rack',
   },
 ];
 
@@ -76,11 +76,13 @@ export default function NotebookFigures({ expanded, selected, onSelect }) {
       }} onTouchEnd={swipe} onTouchCancel={() => { start.current = null; }}>
       <WorkLink className="plateLink" origin="illustration" id={plate.id} expanded={expanded}
         aria-label={'Read about '+plate.id}>
-        <span className="plateArt" key={plate.id}>
-          <Image src={plate.src} width={1120} height={1120} alt={plate.alt} priority={index === 0}
-            unoptimized draggable={false} />
-          {index === 0 && <Tracks/>}
-        </span>
+        {plates.map((item, i) => (
+          <span className="plateArt" key={item.id} aria-hidden={index !== i}>
+            <Image src={item.src} width={1120} height={1120} alt={item.alt} priority={i === 0}
+              fetchPriority={i === 0 ? 'high' : 'low'} unoptimized draggable={false} />
+            {i === 0 && index === 0 && <Tracks/>}
+          </span>
+        ))}
       </WorkLink>
       <figcaption>
         <span aria-live="polite" aria-atomic="true">
