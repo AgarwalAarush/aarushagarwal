@@ -7,6 +7,8 @@ description: "**1st Place at CMU Claude Builder Hackathon** An AI tutoring works
 github: "https://github.com/beeler-devs/Mimir"
 demo: ""
 devpost: "https://devpost.com/software/mimir-mjgh47"
+visual: "/generated/portfolio/mimir.webp"
+conceptAlt: "Mimir whiteboard tutor welcome screen with a hand-drawn torus on graph paper"
 image: "/images/mimir/example.jpeg"
 images:
   - "/images/mimir/example.jpeg"
@@ -14,6 +16,7 @@ images:
 icon: "/images/mimir/mimir.png"
 ranking: 7
 homepage:
+  cardImage: "/generated/portfolio/mimir-preview.webp"
   result: "1st at CMU Claude Builder"
   award: "1st Place · CMU Claude Builder Hackathon"
 technologies:
