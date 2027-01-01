@@ -4,13 +4,13 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Visual from './Visual';
 import { useCue } from './Preferences';
-import { useWorkHistory } from './WorkHistory';
+import { useWorkBase, useWorkHistory } from './WorkHistory';
 
 export function CloseWork({ project, bottom=false }) {
   const router = useRouter();
   const trail = useWorkHistory();
   const play = useCue();
-  const href = '/#work-'+project.id;
+  const href = (useWorkBase() || '/') + '#work-' + project.id;
 
   function leave(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

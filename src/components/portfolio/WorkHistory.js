@@ -3,9 +3,19 @@ import Link from 'next/link';
 
 // Keep the expanded row, keyboard target and scroll offset across Next page changes.
 const Trail = createContext(null);
-export function WorkHistory({ children }) {
+const Base = createContext('');
+
+export function useWorkBase() {
+  return useContext(Base);
+}
+
+export function WorkHistory({ children, base = '' }) {
   const trail = useRef(null);
-  return <Trail.Provider value={trail}>{children}</Trail.Provider>;
+  return (
+    <Base.Provider value={base}>
+      <Trail.Provider value={trail}>{children}</Trail.Provider>
+    </Base.Provider>
+  );
 }
 
 export function useWorkHistory() {
@@ -14,8 +24,9 @@ export function useWorkHistory() {
 
 export function WorkLink({ id, origin, expanded, children, ...props }) {
   const trail = useWorkHistory();
+  const base = useWorkBase();
   return (
-    <Link {...props} id={origin} href={'/projects/'+id} data-cue="open"
+    <Link {...props} id={origin} href={base+'/projects/'+id} data-cue="open"
       onClick={event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         trail.current = { id, origin, expanded, scroll: window.scrollY };

@@ -6,11 +6,12 @@ import { Preferences } from '../components/portfolio/Preferences';
 import Selection from '../components/portfolio/Selection';
 
 export default function MyApp({ Component, pageProps, router }) {
+  const notebook = router.pathname.startsWith('/notebook');
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <Preferences>
-        <WorkHistory>
-          <div className="portfolio">
+        <WorkHistory base={notebook ? '/notebook' : ''}>
+          <div className={notebook ? 'portfolio notebook' : 'portfolio'}>
             <Component key={router.query.id ?? router.query.slug} {...pageProps} />
             <Selection />
           </div>
