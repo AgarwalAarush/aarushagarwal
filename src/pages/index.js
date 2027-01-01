@@ -111,6 +111,9 @@ function Entry({ work, expanded, toggle }) {
 
 export default function Home({ projects }) {
   const notebook = useWorkBase() === '/notebook';
+  const headings = notebook
+    ? { research: 'Experience', projects: 'Hackathons' }
+    : { research: 'Selected work', projects: 'Built with friends' };
   const previous = useRestoreWork();
   const restored = previous?.expanded;
   const [expanded, toggle] = useState(restored);
@@ -162,9 +165,9 @@ export default function Home({ projects }) {
       </div>
       {notebook && <NotebookFigures expanded={expanded}
         initial={previous?.origin === 'illustration' ? previous.id : undefined} />}
-      {['research','projects'].map(group => (
+      {Object.entries(headings).map(([group, heading]) => (
         <section id={group} key={group}>
-          <h2>{group === 'research' ? 'Selected work' : 'Built with friends'}</h2>
+          <h2>{heading}</h2>
           <ul>
             {projects.filter(item => item.group === group).map(item => (
               <Entry work={item} key={item.id} expanded={expanded} toggle={toggle} />

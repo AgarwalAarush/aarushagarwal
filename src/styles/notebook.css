@@ -114,20 +114,30 @@
   position:absolute;
   left:-2px;right:-3px;bottom:0;height:5px;
   background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='83' height='5' viewBox='0 0 83 5' preserveAspectRatio='none'%3E%3Cpath d='M1 3.8Q40 -.6 82 2 M12 4Q48 1 69 3' stroke='%23d46736' stroke-width='1.1' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
-  transition:transform .2s var(--ease);
+  opacity:0;
+  transform:scaleX(.85);
+  transform-origin:left;
+  transition:opacity .16s,transform .2s var(--ease);
 }
-.notebook #paper-link:hover::after { transform:translateY(1px) scaleX(1.08) }
+.notebook #paper-link:is(:hover,:focus-visible:not([data-pointer-return]))::after {
+  opacity:1;
+  transform:scaleX(1);
+}
+@media (forced-colors: none) {
+  .notebook #paper-link:focus-visible:not([data-pointer-return]) {
+    outline:none;
+    background:var(--marker);
+  }
+}
 .notebook .profile section { margin-top:43px }
 .notebook .profile h2 {
-  display:flex;
-  align-items:center;
-  gap:19px;
-  font:500 25px/1.25 var(--book);
-  letter-spacing:-.034em;
+  font-size:18px;
+  font-weight:590;
+  line-height:1.35;
+  letter-spacing:-.025em;
   color:var(--ink);
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
-.notebook .profile h2::after { content:"";height:1px;flex:1;background:var(--rule);margin-bottom:.14em }
 .notebook .workLine { gap:13px }
 .notebook .workLine button { font-size:14px;min-height:45px }
 .notebook .workLine a { font-weight:510 }
@@ -209,6 +219,7 @@
   .notebook .profile > header { grid-template-columns:58px 1fr;column-gap:15px }
   .notebook .profileTop > img { height:56px;width:56px }
   .notebook .profile header h1 { font-size:30px }
+  .notebook .profile h2 { font-size:17px }
   .notebook .profile header p { font-size:14px;margin-top:2px }
   .notebook .profile .preferences { grid-area:3/2/4/3;justify-self:end;margin-top:15px;align-self:center }
   .notebook .profile nav { font-size:13px;gap:13px;margin-top:15px;justify-self:start }
