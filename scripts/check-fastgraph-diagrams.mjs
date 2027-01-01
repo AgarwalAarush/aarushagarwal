@@ -35,11 +35,12 @@ for(let t=0;t<=12000;t+=75){
  const expected=allowed.sort((a,b)=>distance(a)-distance(b)).slice(0,4);
  assert.deepEqual(state.best.map(p=>p.id),expected.map(p=>p.id));
  if(state.stop)assert(state.completed===25&&state.best.length===4&&state.bound>state.radius);
- else assert(t<9800);
+ else assert(t<8390);
 }
-for(const kind of ['pca','binstepper'])for(const theme of ['light','dark'])for(const width of [320,534,720])for(const time of sampleTimes){
+for(const kind of ['pca','binstepper'])for(const theme of ['light','dark'])for(const width of [260,320,464,465,535,720])for(const time of sampleTimes){
  const svg=renderDiagram(kind,time,theme,width);
  assert(!/NaN|undefined/.test(svg));
+ assert.equal(svg.match(/viewBox="0 0 (\d+) (\d+)"/)[2],renderDiagram(kind,0,theme,width).match(/viewBox="0 0 (\d+) (\d+)"/)[2]);
  const ids=[...svg.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(new Set(ids).size,ids.length);
  for(const [id,props] of Object.entries(frame(kind,time,width,theme))){
@@ -47,6 +48,13 @@ for(const kind of ['pca','binstepper'])for(const theme of ['light','dark'])for(c
   if('opacity' in props)assert(props.opacity>=0&&props.opacity<=1);
  }
 }
+// The embed uses both columns immediately, with room for the compact stacked layout on phones.
+const opening=renderDiagram('pca',0,'light',535);
+assert.match(opening,/<text id="index-label"[^>]*y="19"[^>]*>PCA SEARCH INDEX<\/text>/);
+assert.match(opening,/<text id="index-status"[^>]*>Bins along PC1<\/text>/);
+assert(Number(opening.match(/viewBox="0 0 535 (\d+)"/)[1])<270);
+assert.match(renderDiagram('binstepper',0,'light',535),/<text id="stop-detail"[^>]*>Collecting four neighbors<\/text>/);
+assert.match(renderDiagram('binstepper',posterTime,'light',535),/<text id="stop-equation"[^>]*>2.00 &gt; 1.10<\/text>|<text id="stop-equation"[^>]*>2.00 > 1.10<\/text>/);
 // Pause/offscreen/hidden states keep elapsed time, and reduced motion has a poster.
 const player=createPlayback();player.visible=true;player.advance(3300);player.toggle();player.advance(1000);assert.equal(player.time,3300);
 player.visible=false;player.visible=true;assert(player.paused);player.toggle();player.advance(250);assert.equal(player.time,3550);

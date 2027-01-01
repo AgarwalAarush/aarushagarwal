@@ -48,8 +48,8 @@ export function binState(step) {
   return {visited,best,filled,radius,bound:step,stop:filled && step>radius,newBins:step===0?1:8*step,visitedBins:(2*step+1)**2};
 }
 
-export const duration=14000;
-export const posterTime=11500;
+export const duration=12600;
+export const posterTime=10800;
 export const palettes={
   light:{bg:'#faf9f6',ink:'#242924',muted:'#70766e',line:'#d9ddd5',grid:'#e5e8e1',dot:'#7f897b',accent:'#b75430',tint:'#f2dfd3',teal:'#286c59',wash:'#e8eee7'},
   dark:{bg:'#20231f',ink:'#f0f2e9',muted:'#aeb7a7',line:'#475043',grid:'#363e32',dot:'#a5b19d',accent:'#e9a481',tint:'#4b3529',teal:'#9bc7ac',wash:'#2e4032'},
@@ -67,10 +67,19 @@ export function ease(x) {
 const progress=(t,start,end)=>ease((t-start)/(end-start));
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 export function layout(kind,width=720) {
-  const w=Math.max(280,Math.min(920,width)),narrow=w<560;
-  if(kind==='pca') return {w,h:narrow?592:342,narrow,a:{x:narrow?w/2:w*.25,y:154},b:{x:narrow?w/2:w*.75,y:narrow?418:154},scale:Math.min(52,(narrow?w:w/2)/6.7)};
-  const size=Math.min(narrow?w-42:w*.55-28,322),x=16,y=34;
-  return {w,h:narrow?size+335:408,narrow,size,x,y,cx:x+size/2,cy:y+size/2,s:size/7,rx:narrow?18:w*.60,ry:narrow?size+82:58};
+  const w=Math.max(260,Math.min(920,width)),narrow=w<465;
+  if(kind==='pca') {
+    const panelWidth=narrow?w:w/2;
+    const scale=Math.min(narrow?32:49,(panelWidth-36)/6.1);
+    const top=30, plotHeight=scale*3.65;
+    const indexTop=narrow?top+plotHeight+51:top;
+    const a={x:panelWidth/2,y:top+plotHeight/2};
+    const b={x:narrow?w/2:w*.75,y:indexTop+72};
+    const bottom=Math.max(top+plotHeight+33,b.y+109);
+    return {w,h:Math.ceil(bottom),narrow,a,b,scale,top,plotHeight,indexTop,panelWidth};
+  }
+  const size=Math.min(narrow?w-32:w*.53-20,322),x=16,y=32;
+  return {w,h:Math.ceil(narrow?size+255:Math.max(284,size+76)),narrow,size,x,y,cx:x+size/2,cy:y+size/2,s:size/7,rx:narrow?16:w*.56,ry:narrow?size+88:19};
 }
 export const cells=Array.from({length:3},(_,d)=>{
   const row=[];
@@ -79,22 +88,30 @@ export const cells=Array.from({length:3},(_,d)=>{
 }).flat();
 // A bin is committed after its inspection interval. The highlighted bin is current.
 export function searchState(time) {
-  const completed=time<1000?0:time<2000?1:time<5000?1+Math.floor((time-2000)/375):time<9800?9+Math.floor((time-5000)/300):25;
+  const completed=time<650?0:time<1050?1:time<3850?1+Math.floor((time-1050)/350):time<4550?9:time<8390?9+Math.floor((time-4550)/240):25;
   const visited=cells.slice(0,completed);
   const seen=binPoints.filter(pt=>pt.id==='q'||visited.some(c=>c.x===Math.floor(pt.x)&&c.y===Math.floor(pt.y)));
   const best=[...seen].sort((a,b)=>distance(a)-distance(b)).slice(0,4);
   const radius=best.length===4?distance(best[3]):null;
   const bound=completed>=25?2:completed>=9?1:0;
-  return {completed,visited,best,radius,bound,stop:completed===25&&bound>radius,active:completed<25?cells[completed]:null};
+  return {completed,visited,best,radius,bound,stop:completed===25&&bound>radius,active:completed<25&&(time<3850||time>=4550)?cells[completed]:null};
 }
 export function stateAt(kind,time) {
-  if(kind==='pca') return {axis:progress(time,1000,2000),project:progress(time,2400,4400),transfer:progress(time,5000,7200),bins:progress(time,6900,7700),compare:progress(time,8000,9000)};
+  if(kind==='pca') return {axis:progress(time,250,1300),project:progress(time,1750,3500),transfer:progress(time,4150,6300),bins:progress(time,5450,6400),compare:progress(time,7100,7800)};
   return searchState(time);
 }
 export function caption(kind,time) {
-  if(kind==='pca') return time<2200?'Find the direction that captures the cloud’s structure.':time<5000?'Project copies of the points onto the PCA axis. Keep the original features.':time<7900?'Use the projected coordinates to place points into spatial bins.':'Search with projected bounds. Rank neighbors with full-space distances.';
+  if(kind==='pca') {
+    if(time<1550)return 'Find the axis along which the points vary most.';
+    if(time<4025)return 'Drop a copy of each point onto that axis. The original points stay in place.';
+    if(time<7050)return 'Read the projected coordinates along PC1 and assign them to bins.';
+    return 'The projected distance bounds the search. The original distance ranks the neighbors.';
+  }
   const s=searchState(time);
-  return s.stop?'The bound exceeds the neighbor radius. The outer 24 bins can be skipped.':s.completed>=9?'The first shell is not enough to stop. Inspect only the next boundary.':s.completed>=1?'Expand through neighboring bins and keep the closest candidates.':'Start with the query’s bin. The query itself occupies the first neighbor slot.';
+  if(s.stop)return 'The bound exceeds the neighbor radius. Skip the remaining 24 bins.';
+  if(s.completed>=9)return 'The first shell’s bound is too small. Check the next boundary.';
+  if(time>=1050)return 'Visit the first shell and keep the four closest points seen so far.';
+  return 'Inspect the query bin first. The query itself takes one of the four neighbor slots.';
 }
 
 // Every animated property belongs to a stable SVG object. The browser updates
@@ -102,30 +119,26 @@ export function caption(kind,time) {
 export function frame(kind,time,width=720,theme='light') {
   const p=palettes[theme],l=layout(kind,width),out={};
   const set=(id,attrs)=>{out[id]=attrs;};
-  const fade=time>13300?1-progress(time,13300,14000):time<400?progress(time,0,400):1;
-  set('scene-content',{opacity:round(fade)});
   if(kind==='pca') {
     const s=stateAt(kind,time),a=l.a,b=l.b,k=l.scale;
     set('principal-axis',{opacity:round(s.axis)});
     set('axis-label',{opacity:round(s.axis*(1-s.transfer))});
-    // Hide the axis label only while the projected cloud crosses its region.
-    set('x-axis-label',{opacity:round(1-progress(time,4900,5100)+progress(time,7200,7500))});
-    set('index-label',{opacity:round(s.bins)});
-    set('index-point-labels',{opacity:round(progress(time,7300,7800))});
-    set('index-grid',{opacity:round(s.bins)});
+    set('x-axis-label',{opacity:round(1-progress(time,4150,4500)+progress(time,6100,6450))});
+    set('query-bin',{opacity:round(s.bins)});
+    set('index-point-labels',{opacity:round(progress(time,6150,6500))});
     set('original-distance',{opacity:round(s.compare)});
     set('distance-note',{opacity:round(s.compare)});
     set('index-distance',{opacity:round(s.compare)});
-    set('index-distance-note',{opacity:round(s.compare)});
+    set('index-status',{text:time<4150?'Bins along PC1':time<6450?'Assigning projected points':'Points indexed',fill:time<6450?p.muted:p.teal});
     set('distance-comparison',{opacity:round(s.compare)});
-    set('distance-comparison-label',{opacity:round(s.compare)});
+    set('distance-preview',{opacity:round(1-s.compare)});
     set('projection-lines',{opacity:round(s.project*(1-s.transfer))});
     for(const pt of pcaPoints) {
       const sx=a.x+pt.x*k,sy=a.y-pt.y*k;
       const px=a.x+.8*pt.u*k,py=a.y-.6*pt.u*k;
       const tx=b.x+pt.u*k,ty=b.y;
       const x=lerp(lerp(sx,px,s.project),tx,s.transfer),y=lerp(lerp(sy,py,s.project),ty,s.transfer);
-      set(`moving-${pt.id}`,{transform:`translate(${round(x)} ${round(y)})`,opacity:round(progress(time,2200,2550))});
+      set(`moving-${pt.id}`,{transform:`translate(${round(x)} ${round(y)})`,opacity:round(progress(time,1750,2100))});
     }
   } else {
     const s=searchState(time),visited=new Set(s.visited.map(c=>c.id)),k=l.s;
@@ -139,16 +152,15 @@ export function frame(kind,time,width=720,theme='light') {
       if(pt.id!=='q')set(`neighbor-${pt.id}`,{opacity:best?1:0});
     }
     set('radius',{opacity:s.radius===null?0:1,transform:`translate(${round(l.cx)} ${round(l.cy)}) scale(${round((s.radius||1)*k)})`});
-    set('bound',{opacity:round(progress(time,9800,10400)),transform:`translate(${round(l.cx)} ${round(l.cy)}) scale(${round(2*k)})`});
-    set('stop-equation',{opacity:round(progress(time,10400,11000))});
-    set('stop-detail',{opacity:round(progress(time,10400,11000))});
-    set('bins-count',{'text':`${s.completed} / 49 bins inspected`});
+    set('bound',{opacity:round(progress(time,8390,8920)),transform:`translate(${round(l.cx)} ${round(l.cy)}) scale(${round(s.bound*k)})`});
+    set('stop-equation',{text:`${s.bound.toFixed(2)} ${s.radius===null?'·':s.stop?'>':'≤'} ${s.radius===null?'—':s.radius.toFixed(2)}`,fill:s.stop?p.teal:p.ink});
+    set('stop-detail',{text:s.stop?'Safe to stop':s.radius===null?'Collecting four neighbors':'Expand the search',fill:s.stop?p.teal:p.muted});
+    set('bins-count',{'text':s.stop?`${s.completed} / 49 bins inspected · 24 skipped`:`${s.completed} / 49 bins inspected`});
     for(let i=0;i<4;i++) {
       const pt=s.best[i];
       set(`slot-id-${i}`,{text:pt?pt.id:'—',fill:pt?p.ink:p.muted});
       set(`slot-distance-${i}`,{text:pt?distance(pt).toFixed(2):'—',fill:pt?p.ink:p.muted});
     }
-    set('radius-description',{text:s.radius===null?'Neighbor set still incomplete':`Farthest retained distance: ${s.radius.toFixed(2)}`});
   }
   return out;
 }
@@ -165,36 +177,40 @@ function diagram(kind,width,theme,time) {
   const label=(id,x,y,value,attrs={})=>text(id,x,y,value,{'font-family':'JetBrains Mono, monospace','font-size':10.5,'letter-spacing':1.2,fill:p.muted,...attrs});
   let body='';
   if(kind==='pca') {
-    const {a,b,scale:k}=l;
-    body+=label('features-label',18,24,'ORIGINAL FEATURES');
-    body+=label('index-label',l.narrow?18:l.w*.52,l.narrow?304:24,'PCA SEARCH INDEX');
-    body+=line('',a.x-k*2.9,a.y,a.x+k*2.9,a.y)+line('',a.x,a.y-k*2.35,a.x,a.y+k*2.35);
-    body+=text('x-axis-label',a.x+k*2.8,a.y+20,'x₁',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-size':13,fill:p.muted});
-    body+=text('',a.x+10,a.y-k*2.15,'x₂',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-size':13,fill:p.muted});
+    const {a,b,scale:k,top,plotHeight,indexTop,panelWidth}=l;
+    const indexX=l.narrow?16:panelWidth+16;
+    body+=label('features-label',16,19,'ORIGINAL FEATURES');
+    body+=label('index-label',indexX,indexTop-11,'PCA SEARCH INDEX');
+    body+=l.narrow?line('',16,indexTop-29,l.w-16,indexTop-29):line('',panelWidth,8,panelWidth,l.h-14);
+    body+=line('',a.x-k*2.9,a.y,a.x+k*2.9,a.y)+line('',a.x,top,a.x,top+plotHeight);
+    body+=text('x-axis-label',a.x+k*2.65,a.y+17,'x₁',{'font-size':12,fill:p.muted});
+    body+=text('',a.x+8,top+10,'x₂',{'font-size':12,fill:p.muted});
     body+=line('principal-axis',a.x-k*2.8*.8,a.y+k*2.8*.6,a.x+k*2.8*.8,a.y-k*2.8*.6,{stroke:p.teal,'stroke-width':1.5});
-    body+=label('axis-label',a.x+k*.95,a.y-k*1.9,'PC1',{fill:p.teal});
+    body+=label('axis-label',a.x+k*2.25+4,a.y-k*1.68+2,'PC1',{fill:p.teal,'letter-spacing':0});
     let guides='';
-    for(const pt of pcaPoints)guides+=line('',a.x+pt.x*k,a.y-pt.y*k,a.x+.8*pt.u*k,a.y-.6*pt.u*k,{stroke:p.teal,'stroke-dasharray':'2 5',opacity:.45});
+    for(const pt of pcaPoints)guides+=line('',a.x+pt.x*k,a.y-pt.y*k,a.x+.8*pt.u*k,a.y-.6*pt.u*k,{stroke:p.teal,'stroke-dasharray':'2 4',opacity:.65});
     body+=group('projection-lines',guides);
-    let bins='';
-    for(let i=0;i<6;i++){
-      bins+=tag('rect','',{x:round(b.x+(i-3)*k),y:b.y-38,width:round(k),height:76,rx:0,fill:i===3?p.wash:p.bg,stroke:p.line});
-      bins+=label('',b.x+(i-2.5)*k,b.y+62,String(i),{'text-anchor':'middle','letter-spacing':0});
+    const binTop=b.y-20, binHeight=43;
+    body+=tag('rect','query-bin',{x:round(b.x),y:binTop,width:round(k),height:binHeight,fill:p.wash});
+    for(let i=0;i<=6;i++){
+      body+=line('',b.x+(i-3)*k,binTop,b.x+(i-3)*k,binTop+binHeight);
+      if(i<6)body+=label('',b.x+(i-2.5)*k,b.y+37,String(i),{'text-anchor':'middle','letter-spacing':0});
     }
-    bins+=line('',b.x-3*k,b.y,b.x+3*k,b.y,{stroke:p.teal,'stroke-width':1});
-    body+=group('index-grid',bins);
+    body+=line('',b.x-3*k,binTop,b.x+3*k,binTop)+line('',b.x-3*k,binTop+binHeight,b.x+3*k,binTop+binHeight)+line('',b.x-3*k,b.y,b.x+3*k,b.y,{stroke:p.line,'stroke-dasharray':'3 3'});
+    body+=text('index-status',indexX,indexTop+13,'',{'font-size':12,fill:p.muted});
     const candidate=pcaPoints[11];
     body+=line('original-distance',a.x,a.y,a.x+candidate.x*k,a.y-candidate.y*k,{stroke:p.accent,'stroke-width':2});
     for(const pt of pcaPoints) body+=dot(`original-${pt.id}`,a.x+pt.x*k,a.y-pt.y*k,pt.id===candidate.id?p.accent:pt.id==='point-7'?p.ink:p.dot,pt.id===candidate.id?5:3.5);
-    body+=text('',a.x+9,a.y+20,'q',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-weight':500});
-    body+=text('',a.x+candidate.x*k+9,a.y-candidate.y*k+4,'p',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-weight':500});
-    for(const pt of pcaPoints)body+=dot(`moving-${pt.id}`,0,0,pt.id===candidate.id?p.accent:p.teal,pt.id===candidate.id?5:3.5,{stroke:p.bg,'stroke-width':1});
-    body+=group('index-distance',line('',b.x,b.y-69,b.x+1.6*k,b.y-69,{stroke:p.teal,'stroke-width':2})+line('',b.x,b.y-74,b.x,b.y-64,{stroke:p.teal})+line('',b.x+1.6*k,b.y-74,b.x+1.6*k,b.y-64,{stroke:p.teal}));
-    body+=group('index-point-labels',text('',b.x,b.y+23,'q',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-weight':500,'text-anchor':'middle'})+text('',b.x+1.6*k,b.y+23,'p',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-weight':500,'text-anchor':'middle'}));
-    body+=text('index-distance-note',b.x+.8*k,b.y-82,'1.60',{'font-family':'JetBrains Mono, monospace','font-size':17,'letter-spacing':-.5,'text-anchor':'middle',fill:p.teal});
-    body+=text('distance-note',a.x,a.y+132,'Original distance  1.71',{'text-anchor':'middle',fill:p.muted,'font-size':13});
-    body+=text('distance-comparison',b.x,b.y+132,'1.60 ≤ 1.71',{'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':24,'letter-spacing':-.8,fill:p.teal});
-    body+=text('distance-comparison-label',b.x,b.y+157,'Projected ≤ original distance',{'text-anchor':'middle','font-size':12,fill:p.muted});
+    body+=text('',a.x+6,a.y+17,'q',{'font-size':13,'font-weight':600});
+    body+=text('',a.x+candidate.x*k+8,a.y-candidate.y*k+11,'p',{'font-size':13,'font-weight':600,fill:p.accent});
+    for(const pt of pcaPoints)body+=dot(`moving-${pt.id}`,0,0,pt.id===candidate.id?p.accent:pt.id==='point-7'?p.ink:p.teal,pt.id===candidate.id?4.8:3.7,{stroke:p.bg,'stroke-width':.85});
+    body+=group('index-distance',line('',b.x,b.y-27,b.x+1.6*k,b.y-27,{stroke:p.teal,'stroke-width':1.5})+line('',b.x,b.y-31,b.x,b.y-23,{stroke:p.teal})+line('',b.x+1.6*k,b.y-31,b.x+1.6*k,b.y-23,{stroke:p.teal}));
+    body+=group('index-point-labels',text('',b.x,b.y+16,'q',{'font-size':12,'font-weight':600,'text-anchor':'middle'})+text('',b.x+1.6*k,b.y+16,'p',{'font-size':12,'font-weight':600,'text-anchor':'middle',fill:p.accent}));
+    body+=text('distance-note',a.x,top+plotHeight+14,'Original distance  1.71',{'text-anchor':'middle',fill:p.accent,'font-size':13});
+    body+=line('',indexX,b.y+51,l.w-16,b.y+51);
+    body+=text('distance-preview',indexX,b.y+79,'Distance from q to p',{'font-size':13,fill:p.muted});
+    body+=group('distance-comparison',text('',indexX,b.y+79,'1.60 ≤ 1.71',{'font-family':'JetBrains Mono, monospace','font-size':24,'letter-spacing':-.8,fill:p.teal})+
+      text('',indexX,b.y+99,'Projected ≤ original distance',{'font-size':12,fill:p.muted}));
   } else {
     const {s:k,x:ox,y:oy,size,rx,ry}=l;const X=x=>ox+x*k,Y=y=>oy+(7-y)*k;
     body+=label('',ox,17,'BIN SPACE');
@@ -204,7 +220,7 @@ function diagram(kind,width,theme,time) {
     body+=tag('circle','bound',{cx:0,cy:0,r:1,fill:'none',stroke:p.accent,'stroke-dasharray':'4 4','stroke-width':1.3,'vector-effect':'non-scaling-stroke'});
     for(const pt of binPoints)body+=dot(`point-${pt.id}`,X(pt.x),Y(pt.y),p.dot,pt.id==='q'?5.5:3.8);
     body+=text('',l.cx-15,l.cy+20,'q',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-weight':500});
-    body+=label('bins-count',ox,oy+size+28,'');
+    body+=label('bins-count',ox,oy+size+28,'',{'letter-spacing':0});
     body+=label('',rx,ry,'NEAREST SO FAR · K = 4');
     const slotsWidth=l.narrow?l.w-36:l.w-rx-16,slot=slotsWidth/4;
     for(let i=0;i<4;i++){
@@ -212,15 +228,17 @@ function diagram(kind,width,theme,time) {
       body+=text(`slot-id-${i}`,rx+i*slot+4,ry+43,'',{'font-family':'Helvetica Neue, Helvetica, Arial, sans-serif','font-weight':500,'font-size':20});
       body+=text(`slot-distance-${i}`,rx+i*slot+4,ry+67,'',{'font-family':'JetBrains Mono, monospace','font-size':12,fill:p.muted});
     }
-    body+=text('radius-description',rx,ry+103,'',{'font-size':12,fill:p.muted});
-    body+=group('stop-equation',label('',rx,ry+156,'SAFE TO STOP',{fill:p.teal})+text('',rx,ry+200,'2.00 > 1.10',{'font-family':'JetBrains Mono, monospace','font-size':24,'letter-spacing':-.8,fill:p.teal}));
-    body+=text('stop-detail',rx,ry+225,'Lower bound > neighbor radius',{'font-size':12,fill:p.muted});
+    body+=line('',rx,ry+87,l.w-16,ry+87);
+    body+=text('stop-equation',rx,ry+119,'',{'font-family':'JetBrains Mono, monospace','font-size':24,'letter-spacing':-.8});
+    body+=text('',rx,ry+138,'Shell bound',{'font-size':12,fill:p.accent});
+    body+=text('',rx+95,ry+138,'Neighbor radius',{'font-size':12,fill:p.teal});
+    body+=label('stop-detail',rx,ry+158,'',{'letter-spacing':.5});
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${l.w}" height="${l.h}" viewBox="0 0 ${l.w} ${l.h}" role="img" aria-labelledby="diagram-title"><title id="diagram-title">${escapeText(kind==='pca'?scene.pca.claim:scene.binstepper.claim)}</title><rect width="${l.w}" height="${l.h}" fill="${p.bg}"/>${group('scene-content',body)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${l.w}" height="${l.h}" viewBox="0 0 ${l.w} ${l.h}" role="img" aria-labelledby="diagram-title"><title id="diagram-title">${escapeText(kind==='pca'?scene.pca.claim:scene.binstepper.claim)}</title><rect width="${l.w}" height="${l.h}" fill="${p.bg}"/>${body}</svg>`;
 }
 export function renderDiagram(kind,time=posterTime,theme='light',width=720) {return diagram(kind,width,theme,time);}
 export function render({time=posterTime,theme='light',poster=false}={}) {return renderDiagram('pca',poster?posterTime:time,theme,720);}
-export const sampleTimes=[0,400,1000,1500,2000,2200,2400,3300,4400,5000,6100,6900,7200,7700,8000,8500,9000,9800,10100,10400,10700,11000,12500,13300,13650,13990];
+export const sampleTimes=[0,250,650,1050,1300,1550,1750,2100,2650,3500,3850,4025,4150,4550,5300,5450,6100,6300,6500,7050,7400,7800,8390,8660,8920,10800,12599];
 export const reviewFiles=['scene.mjs','frame.html','review.md','../../../scripts/build-fastgraph-diagrams.mjs'];
 
 export function createPlayback(reduced=false) {
