@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { Controls } from '../components/portfolio/Preferences';
-import NotebookFigures from '../components/portfolio/NotebookFigures';
+import NotebookFigures, { hasIllustration } from '../components/portfolio/NotebookFigures';
 import { useRestoreWork, useWorkBase, WorkLink } from '../components/portfolio/WorkHistory';
 import Visual, { Sources } from '../components/portfolio/Visual';
 import { homepageProjects } from '../lib/portfolio';
@@ -128,7 +128,12 @@ export default function Home({ projects }) {
     : { research: 'Selected work', projects: 'Built with friends' };
   const previous = useRestoreWork();
   const restored = previous?.expanded;
-  const [expanded, toggle] = useState(restored);
+  const [expanded, setExpanded] = useState(restored);
+  const [illustration, setIllustration] = useState(previous?.origin === 'illustration' ? previous.id : restored);
+  const toggle = useCallback(id => {
+    setExpanded(id);
+    if (notebook && hasIllustration(id)) setIllustration(id);
+  }, [notebook]);
   useEffect(() => {
     function revealHash() {
       const match = projects.find(work => '#work-' + work.id === window.location.hash);
@@ -137,7 +142,7 @@ export default function Home({ projects }) {
     if (restored === undefined) revealHash();
     window.addEventListener('hashchange', revealHash);
     return () => window.removeEventListener('hashchange', revealHash);
-  }, [projects, restored]);
+  }, [projects, restored, toggle]);
   return (
     <main className="profile">
       <Head>
@@ -175,8 +180,7 @@ export default function Home({ projects }) {
           that accelerates particle reconstruction by up to 16.2×.
         </p>
       </div>
-      {notebook && <NotebookFigures expanded={expanded}
-        initial={previous?.origin === 'illustration' ? previous.id : undefined} />}
+      {notebook && <NotebookFigures expanded={expanded} selected={illustration} onSelect={setIllustration} />}
       {Object.entries(headings).map(([group, heading]) => (
         <section id={group} key={group}>
           <h2>{heading}</h2>

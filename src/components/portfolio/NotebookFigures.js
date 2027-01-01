@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WorkLink } from './WorkHistory';
 
@@ -40,11 +40,15 @@ function Tracks() {
   );
 }
 
-export default function NotebookFigures({ expanded, initial }) {
-  const [index, setIndex] = useState(() => Math.max(0, plates.findIndex(p => p.id === initial)));
+export function hasIllustration(id) {
+  return plates.some(plate => plate.id === id);
+}
+
+export default function NotebookFigures({ expanded, selected, onSelect }) {
+  const index = Math.max(0, plates.findIndex(p => p.id === selected));
   const plate = plates[index];
   const start = useRef(null);
-  const change = delta => setIndex(i => (i + delta + plates.length) % plates.length);
+  const change = delta => onSelect(plates[(index + delta + plates.length) % plates.length].id);
 
   function keys(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
