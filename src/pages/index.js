@@ -66,7 +66,8 @@ function Entry({ work, expanded, toggle }) {
   const notebook = useWorkBase() === '/notebook';
   const { id, title, preview, subtitle, result, summary, links } = work;
   const open = expanded === id;
-  const showMedia = preview && !(notebook && id === 'FastGraph');
+  const showBullets = notebook && work.bullets.length > 0;
+  const showMedia = preview && !showBullets && !(notebook && id === 'FastGraph');
   const target = 'preview-'+id;
   const trigger = {
     onClick: () => toggle(open ? null : id),
@@ -96,7 +97,11 @@ function Entry({ work, expanded, toggle }) {
               </WorkLink>
             )}
             <div>
-              <p>{summary}</p>
+              {showBullets ? (
+                <ul className="workBullets">
+                  {work.bullets.map(point => <li key={point}>{point}</li>)}
+                </ul>
+              ) : <p>{summary}</p>}
               <div className="sourceLinks">
                 <WorkLink id={id} origin={'read-'+id} expanded={expanded}>{showMedia ? 'Read' : 'Read the write-up →'}</WorkLink>
                 <Sources links={links.slice(0,3)} />
@@ -190,7 +195,7 @@ export default function Home({ projects }) {
 }
 
 export function getStaticProps() {
-  const projects = loadProjects().map(({ id, title, subtitle, result, summary, group, preview, links }) =>
-    ({ id, title, subtitle, result, summary, group, preview, links }));
+  const projects = loadProjects().map(({ id, title, subtitle, result, summary, bullets, group, preview, links }) =>
+    ({ id, title, subtitle, result, summary, bullets, group, preview, links }));
   return { props: { projects } };
 }

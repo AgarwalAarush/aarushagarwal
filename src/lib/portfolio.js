@@ -30,6 +30,7 @@ export function loadProjects() {
       id, title: data.title || id, headline: data.headline || data.title,
       subtitle: data.subtitle || '', summary: data.summary || data.description || '',
       result: data.homepage?.result || '',
+      bullets: data.homepage?.bullets ?? [],
       group: data.category === 'research' ? 'research' : 'projects',
       order: id === 'FastGraph' ? 0 : data.ranking ?? 99,
       preview: data.homepage?.cardImage ? getAssetUrl(data.homepage.cardImage) : gallery[0] ?? null,

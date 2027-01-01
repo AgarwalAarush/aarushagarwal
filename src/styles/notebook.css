@@ -144,6 +144,9 @@
 .notebook .workLine button[aria-expanded=true] svg { color:var(--pencil) }
 .notebook .workDetail { padding:6px 0 21px;font-size:14px;line-height:1.6 }
 .notebook .workDetail > :only-child { max-width:51ch }
+.notebook .workBullets { list-style:disc; padding-inline-start:1.2em; text-wrap:pretty }
+.notebook .workBullets li::marker { color:var(--soft); font-size:.85em }
+.notebook .workBullets li + li { margin-top:4px }
 .notebook .sourceLinks { gap:6px 16px }
 .notebook .sourceLinks a:first-child { color:var(--pencil) }
 .notebook .earlier h2 { margin-bottom:16px }

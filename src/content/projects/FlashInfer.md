@@ -3,6 +3,10 @@ title: FlashInfer & SGLang
 category: research
 ranking: 4
 subtitle: GPU inference kernels
+homepage:
+  bullets:
+    - Cut MXFP8 first-call latency from 330 ms to 40 ms.
+    - Fixed GPU memory corruption in Gated DeltaNet.
 description: In FlashInfer, I cut first-call latency from 330 ms to 40 ms on Blackwell and fixed a GPU memory corruption bug in Gated DeltaNet.
 headline: Reusing compiled kernels in FlashInfer
 visual: cache
