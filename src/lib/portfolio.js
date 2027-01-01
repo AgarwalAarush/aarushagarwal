@@ -52,8 +52,8 @@ const earlierRoles = [
     id: 'ShopifyFraud', title: 'Shopify', subtitle: 'Buyer fraud detection', group: 'research',
     context: 'ML Engineering', brief: true, links: [],
     bullets: [
-      'Improved buyer fraud detection accuracy by 3%.',
-      'Cut model training time per iteration by 70%.',
+      'Improved fraud detection accuracy by 3% and cut training time per iteration by 70%.',
+      'Co-filed a patent application for orchestrating tasks across distributed AI agents.',
     ],
   },
 ];
