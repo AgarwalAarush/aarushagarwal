@@ -1,4 +1,6 @@
 ---
+notebook:
+  subtitle: Personalized group dining
 subtitle: "Group dining"
 summary: "We turned everyone’s preferences into a restaurant shortlist and booked the table by phone."
 headline: "Getting a group to agree on dinner"

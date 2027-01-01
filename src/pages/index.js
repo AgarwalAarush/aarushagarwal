@@ -7,7 +7,7 @@ import { Controls } from '../components/portfolio/Preferences';
 import NotebookFigures from '../components/portfolio/NotebookFigures';
 import { useRestoreWork, useWorkBase, WorkLink } from '../components/portfolio/WorkHistory';
 import Visual, { Sources } from '../components/portfolio/Visual';
-import { loadProjects } from '../lib/portfolio';
+import { homepageProjects } from '../lib/portfolio';
 import { getAssetUrl, getSiteOrigin } from '../lib/assets';
 
 const siteOrigin = getSiteOrigin() || "https://www.aarushagarwal.dev";
@@ -64,10 +64,10 @@ const personStructuredData = {
 
 function Entry({ work, expanded, toggle }) {
   const notebook = useWorkBase() === '/notebook';
-  const { id, title, preview, subtitle, result, summary, links } = work;
+  const { id, title, preview, subtitle, context, result, summary, bullets, links, brief } = work;
   const open = expanded === id;
-  const showBullets = notebook && work.bullets.length > 0;
-  const showMedia = preview && !showBullets && !(notebook && id === 'FastGraph');
+  const showMedia = preview && !(notebook && ['FastGraph','FlashInfer'].includes(id));
+  const detail = context || result;
   const target = 'preview-'+id;
   const trigger = {
     onClick: () => toggle(open ? null : id),
@@ -79,11 +79,12 @@ function Entry({ work, expanded, toggle }) {
   return (
     <li className="workItem" id={'work-'+id}>
       <div className="workLine">
-        <WorkLink id={id} origin={'title-'+id} expanded={expanded}>{title}</WorkLink>
-        <button {...trigger} aria-label={['Preview '+title, subtitle, result].filter(Boolean).join(', ')}>
+        {!notebook && <WorkLink id={id} origin={'title-'+id} expanded={expanded}>{title}</WorkLink>}
+        <button {...trigger} aria-label={['Preview '+title, subtitle, detail].filter(Boolean).join(', ')}>
+          {notebook && <span className="workTitle">{title}</span>}
           <span className="workInfo">
             <span>{subtitle}</span>
-            {result && <span className="workResult">{result}</span>}
+            {detail && <span className={context ? 'workContext' : 'workResult'}>{detail}</span>}
           </span>
           <ChevronDown size={15} aria-hidden="true" />
         </button>
@@ -97,15 +98,21 @@ function Entry({ work, expanded, toggle }) {
               </WorkLink>
             )}
             <div>
-              {showBullets ? (
+              {bullets?.length ? (
                 <ul className="workBullets">
-                  {work.bullets.map(point => <li key={point}>{point}</li>)}
+                  {bullets.map(point => <li key={point}>{point}</li>)}
                 </ul>
               ) : <p>{summary}</p>}
-              <div className="sourceLinks">
-                <WorkLink id={id} origin={'read-'+id} expanded={expanded}>{showMedia ? 'Read' : 'Read the write-up →'}</WorkLink>
-                <Sources links={links.slice(0,3)} />
-              </div>
+              {(!brief || links.length > 0) && (
+                <div className="sourceLinks">
+                  {!brief && (
+                    <WorkLink id={id} origin={'read-'+id} expanded={expanded}>
+                      {notebook ? 'Read article →' : showMedia ? 'Read' : 'Read the write-up →'}
+                    </WorkLink>
+                  )}
+                  <Sources links={links.slice(0,3)} />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -164,7 +171,7 @@ export default function Home({ projects }) {
           I also contribute to <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>, making LLM inference faster.
         </p>
         <p>
-          I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>, a GPU algorithm we developed with <a className="org" href="https://home.cern/"><Image unoptimized src={getAssetUrl('/images/cern.png')} width={16} height={16} alt="" />CERN</a>{" "}
+          I’m the first author of <WorkLink id="FastGraph" origin="paper-link" expanded={expanded}>FastGraph</WorkLink>, a GPU algorithm we developed with <a className="org cern" href="https://home.cern/"><Image unoptimized src={getAssetUrl('/images/cern.png')} width={16} height={16} alt="" />CERN</a>{" "}
           that accelerates particle reconstruction by up to 16.2×.
         </p>
       </div>
@@ -173,6 +180,9 @@ export default function Home({ projects }) {
       {Object.entries(headings).map(([group, heading]) => (
         <section id={group} key={group}>
           <h2>{heading}</h2>
+          {notebook && group === 'projects' && (
+            <p className="hackIntro">A few sleep-deprived weekends with friends.</p>
+          )}
           <ul>
             {projects.filter(item => item.group === group).map(item => (
               <Entry work={item} key={item.id} expanded={expanded} toggle={toggle} />
@@ -180,12 +190,19 @@ export default function Home({ projects }) {
           </ul>
         </section>
       ))}
-      <section id="experience" className="earlier">
-        <h2>Previously</h2>
-        <p>As a venture fellow at <a href="https://www.felicis.com/">Felicis</a>, I helped run VentureHacks at CMU.
-          We brought 53 builders together for eight hours and ended the day with 20 demos.</p>
-        <p>My first summer at Shopify, I worked on fraud detection. I cut training iteration time by 70% and improved buyer fraud detection accuracy by 3%.</p>
-      </section>
+      {notebook ? (
+        <section id="outside" className="earlier">
+          <h2>Outside of work</h2>
+          <p>I play basketball. If you know a good pickup game in Pittsburgh, <a href="mailto:aarusha@andrew.cmu.edu">let me know</a>.</p>
+        </section>
+      ) : (
+        <section id="experience" className="earlier">
+          <h2>Previously</h2>
+          <p>As a venture fellow at <a href="https://www.felicis.com/">Felicis</a>, I helped run VentureHacks at CMU.
+            We brought 53 builders together for eight hours and ended the day with 20 demos.</p>
+          <p>My first summer at Shopify, I worked on fraud detection. I cut training iteration time by 70% and improved buyer fraud detection accuracy by 3%.</p>
+        </section>
+      )}
       <footer>
         <a href="mailto:aarusha@andrew.cmu.edu">aarusha@andrew.cmu.edu</a>
         <Link href="/notes" prefetch={false}>Notes</Link>
@@ -195,7 +212,5 @@ export default function Home({ projects }) {
 }
 
 export function getStaticProps() {
-  const projects = loadProjects().map(({ id, title, subtitle, result, summary, bullets, group, preview, links }) =>
-    ({ id, title, subtitle, result, summary, bullets, group, preview, links }));
-  return { props: { projects } };
+  return { props: { projects: homepageProjects() } };
 }

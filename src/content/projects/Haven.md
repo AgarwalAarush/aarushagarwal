@@ -1,4 +1,6 @@
 ---
+notebook:
+  subtitle: Real-time hospital monitoring
 subtitle: "Hospital coordination"
 summary: "We put voice handoffs and live alerts on a 3D ward map. Haven also won the Fetch.ai track and Best Startup."
 headline: "A shared view of a hospital ward"

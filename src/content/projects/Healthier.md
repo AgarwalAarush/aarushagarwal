@@ -1,4 +1,6 @@
 ---
+notebook:
+  subtitle: At-home care for seniors
 subtitle: "At-home check-ins"
 summary: "We built a voice journal and an on-device pill scanner for older adults using an iPhone."
 headline: "Connecting daily check-ins to clinical care"

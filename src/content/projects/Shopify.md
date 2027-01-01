@@ -1,4 +1,10 @@
 ---
+notebook:
+  subtitle: Search relevance
+  context: ML Engineering
+  bullets:
+    - Cut median rewrite latency by 23% while matching search quality.
+    - Improved Merchant Plus relevance by 11 percentage points with a new reranking objective.
 title: Shopify
 category: research
 ranking: 2

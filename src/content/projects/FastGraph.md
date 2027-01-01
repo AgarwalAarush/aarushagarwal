@@ -1,4 +1,10 @@
 ---
+notebook:
+  subtitle: Particle reconstruction
+  context: First author
+  bullets:
+    - Used PCA to skip candidates while keeping exact nearest neighbors.
+    - Cut GravNet’s forward pass from 5.26 s to 325 ms at the highest pileup tested.
 subtitle: "Exact GPU graphs for particle physics"
 summary: "I developed the PCA search method and optimized CUDA kernels. A full GravNet forward pass fell from 5.26 s to 325 ms at the highest pileup tested."
 headline: "Building exact neighbor graphs on a GPU"

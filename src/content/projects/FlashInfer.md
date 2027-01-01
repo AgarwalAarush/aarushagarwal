@@ -3,7 +3,9 @@ title: FlashInfer & SGLang
 category: research
 ranking: 4
 subtitle: GPU inference kernels
-homepage:
+notebook:
+  subtitle: LLM inference
+  context: Open source
   bullets:
     - Cut MXFP8 first-call latency from 330 ms to 40 ms.
     - Fixed GPU memory corruption in Gated DeltaNet.

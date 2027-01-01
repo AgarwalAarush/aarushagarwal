@@ -1,4 +1,10 @@
 ---
+notebook:
+  subtitle: Continual learning
+  context: CMU LTI
+  bullets:
+    - Testing when to add new experts as a language model learns.
+    - Building agents to design, run and evaluate experiments.
 title: Dynamic MoE
 category: research
 ranking: 3

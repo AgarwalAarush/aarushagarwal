@@ -1,4 +1,6 @@
 ---
+notebook:
+  subtitle: Physical aim assist
 subtitle: "Aimlabs controller"
 summary: "Our physical controller went from an on-screen cue to a motor response in under 30 ms."
 headline: "From screen to servo in under 30 milliseconds"
