@@ -300,3 +300,27 @@
   .notebook .plates figcaption { gap:6px }
   .notebook .plates figcaption > span:first-child { font-size:19px }
 }
+
+.notebook .profile footer { display:grid; grid-template-columns:1fr auto; margin-top:40px; row-gap:30px }
+.notebook .signature {
+  display:block;
+  grid-column:1/-1;
+  width:clamp(165px, 36%, 192px);
+  height:auto;
+  margin-left:-4px;
+  color:var(--soft);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .signature[data-ink="waiting"] { visibility:hidden }
+  .signature[data-ink="writing"] path {
+    stroke-dasharray:100 125;
+    animation-name:writeName;
+    animation-timing-function:linear;
+    animation-fill-mode:both;
+  }
+}
+@keyframes writeName {
+  from { opacity:0; stroke-dashoffset:100 }
+  2% { opacity:1 }
+  to { stroke-dashoffset:0 }
+}

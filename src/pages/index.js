@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
+import Signature from '../components/portfolio/Signature';
 import { Controls } from '../components/portfolio/Preferences';
 import NotebookFigures, { hasIllustration } from '../components/portfolio/NotebookFigures';
 import { useRestoreWork, useWorkBase, WorkLink } from '../components/portfolio/WorkHistory';
@@ -210,6 +211,7 @@ export default function Home({ projects }) {
       <footer>
         <a href="mailto:aarusha@andrew.cmu.edu">aarusha@andrew.cmu.edu</a>
         <Link href="/notes" prefetch={false}>Notes</Link>
+        {notebook && <Signature />}
       </footer>
     </main>
   );
